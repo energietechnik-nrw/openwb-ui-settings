@@ -1,0 +1,5717 @@
+{
+ "openWB/optional/dc_charging": false,
+ "openWB/bat/config/bat_control_activated": true,
+ "openWB/bat/config/power_limit_mode": "mode_no_discharge",
+ "openWB/bat/config/power_limit_condition": "vehicle_charging",
+ "openWB/bat/config/bat_control_min_soc": 5,
+ "openWB/bat/config/bat_control_max_soc": 90,
+ "openWB/bat/config/manual_mode": "manual_disable",
+ "openWB/bat/config/price_limit_activated": false,
+ "openWB/bat/config/price_limit": 0.3,
+ "openWB/bat/config/price_charge_activated": false,
+ "openWB/bat/config/charge_limit": 0.3,
+ "openWB/bat/config/configured": true,
+ "openWB/bat/get/fault_state": 0,
+ "openWB/bat/get/fault_str": "Kein Fehler.",
+ "openWB/bat/get/power_limit_controllable": true,
+ "openWB/chargepoint/get/power": 4180,
+ "openWB/chargepoint/template/0": {
+  "autolock": {
+   "active": false,
+   "plans": [],
+   "wait_for_charging_end": false
+  },
+  "charging_type": "AC",
+  "id": 0,
+  "max_current_multi_phases": 32,
+  "max_current_single_phase": 32,
+  "dc_max_current": 435,
+  "name": "Ladepunkt-Profil",
+  "disable_after_unplug": false,
+  "valid_tags": []
+ },
+ "openWB/counter/get/hierarchy": [
+  {
+   "id": 1,
+   "type": "counter",
+   "children": [
+    {
+     "id": 2,
+     "type": "inverter",
+     "children": [
+      {
+       "id": 3,
+       "type": "bat",
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "type": "cp",
+     "children": []
+    },
+    {
+     "id": 6,
+     "type": "cp",
+     "children": []
+    },
+    {
+     "id": 7,
+     "type": "consumer",
+     "children": []
+    },
+    {
+     "id": 4,
+     "type": "counter",
+     "children": []
+    }
+   ]
+  }
+ ],
+ "openWB/counter/get/loadmanagement_prios": [
+  {
+   "type": "vehicle",
+   "id": 1
+  },
+  {
+   "type": "vehicle",
+   "id": 2
+  },
+  {
+   "type": "consumer",
+   "id": 7
+  },
+  {
+   "type": "vehicle",
+   "id": 0
+  }
+ ],
+ "openWB/counter/config/consider_less_charging": false,
+ "openWB/vehicle/0/name": "Standard-Fahrzeug",
+ "openWB/vehicle/0/color": "#17a2b8",
+ "openWB/vehicle/0/info": {
+  "manufacturer": null,
+  "model": null
+ },
+ "openWB/vehicle/0/charge_template": 0,
+ "openWB/vehicle/0/soc_module/config": {
+  "type": null,
+  "configuration": {}
+ },
+ "openWB/vehicle/0/soc_module/general_config": {
+  "use_soc_from_cp": false,
+  "request_interval_charging": 300,
+  "request_interval_not_charging": 43200,
+  "request_only_plugged": false
+ },
+ "openWB/vehicle/0/ev_template": 0,
+ "openWB/vehicle/0/tag_id": [],
+ "openWB/vehicle/0/charge_without_ocpp": false,
+ "openWB/vehicle/0/get/soc": 0,
+ "openWB/vehicle/template/ev_template/0": {
+  "dc_min_current": 20,
+  "dc_max_current": 150,
+  "id": 0,
+  "name": "Standard-Fahrzeug-Profil",
+  "max_current_multi_phases": 16,
+  "max_phases": 3,
+  "prevent_phase_switch": false,
+  "prevent_charge_stop": false,
+  "control_pilot_interruption": false,
+  "control_pilot_interruption_duration": 4,
+  "control_pilot_interruption_retry_interval": 0,
+  "average_consump": 17000,
+  "min_current": 10,
+  "max_current_single_phase": 16,
+  "battery_capacity": 82000,
+  "efficiency": 90,
+  "nominal_difference": 1,
+  "keep_charge_active_duration": 40,
+  "bidi": false
+ },
+ "openWB/vehicle/template/charge_template/0": {
+  "id": 0,
+  "name": "Standard-Lade-Profil",
+  "load_default": false,
+  "time_charging": {
+   "active": false,
+   "plans": [
+    {
+     "active": true,
+     "time": [
+      "06:00",
+      "07:00"
+     ],
+     "frequency": {
+      "selected": "daily",
+      "once": [
+       "2026-12-23",
+       "2026-12-23"
+      ],
+      "weekly": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     "current": 16,
+     "dc_current": 145,
+     "id": 0,
+     "limit": {
+      "selected": "none",
+      "amount": 50000,
+      "soc": 50
+     },
+     "min_bat_soc": null,
+     "name": "Vorklimatisieren",
+     "phases_to_use": 1
+    }
+   ]
+  },
+  "chargemode": {
+   "selected": "pv_charging",
+   "eco_charging": {
+    "current": 6,
+    "dc_current": 145,
+    "limit": {
+     "selected": "none",
+     "amount": 50000,
+     "soc": 50
+    },
+    "max_price": 0.0002,
+    "phases_to_use": 3
+   },
+   "pv_charging": {
+    "dc_min_current": 145,
+    "dc_min_soc_current": 145,
+    "limit": {
+     "selected": "none",
+     "amount": 50000,
+     "soc": 50
+    },
+    "min_current": 0,
+    "min_soc_current": 10,
+    "min_soc": 0,
+    "phases_to_use": 0,
+    "phases_to_use_min_soc": 3
+   },
+   "scheduled_charging": {
+    "plans": [
+     {
+      "active": true,
+      "time": "07:00",
+      "frequency": {
+       "selected": "daily",
+       "once": "2026-12-23",
+       "weekly": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+       ]
+      },
+      "bidi_charging_enabled": false,
+      "bidi_power": 10000,
+      "current": 14,
+      "dc_current": 145,
+      "et_active": false,
+      "id": 0,
+      "name": "Arbeitstag",
+      "limit": {
+       "selected": "amount",
+       "amount": 1000,
+       "soc_limit": 90,
+       "soc_scheduled": 80
+      },
+      "phases_to_use": 0,
+      "phases_to_use_pv": 0
+     }
+    ]
+   },
+   "instant_charging": {
+    "current": 16,
+    "dc_current": 145,
+    "limit": {
+     "selected": "none",
+     "amount": 50000,
+     "soc": 50
+    },
+    "phases_to_use": 3
+   }
+  }
+ },
+ "openWB/general/allow_unencrypted_access": true,
+ "openWB/general/charge_log_data_config": {
+  "time_begin": true,
+  "time_end": true,
+  "time_time_charged": true,
+  "data_costs": true,
+  "data_power_source": true,
+  "vehicle_name": true,
+  "vehicle_chargemode": true,
+  "vehicle_prio": true,
+  "vehicle_rfid": true,
+  "vehicle_odometer": false,
+  "vehicle_soc_at_start": false,
+  "vehicle_soc_at_end": false,
+  "chargepoint_name": true,
+  "chargepoint_serial_number": false,
+  "data_exported_since_mode_switch": false,
+  "data_imported_since_mode_switch": true,
+  "chargepoint_exported_at_start": false,
+  "chargepoint_exported_at_end": false,
+  "chargepoint_imported_at_start": false,
+  "chargepoint_imported_at_end": false
+ },
+ "openWB/general/chargemode_config/bat/mode": "min_soc_bat_mode",
+ "openWB/general/chargemode_config/bat/power_discharge": 1000,
+ "openWB/general/chargemode_config/bat/power_discharge_active": true,
+ "openWB/general/chargemode_config/bat/min_soc": 50,
+ "openWB/general/chargemode_config/bat/max_soc": 70,
+ "openWB/general/chargemode_config/bat/power_reserve": 200,
+ "openWB/general/chargemode_config/bat/power_reserve_active": true,
+ "openWB/general/chargemode_config/surplus/control_range": [
+  0,
+  230
+ ],
+ "openWB/general/chargemode_config/surplus/feed_in_limit": false,
+ "openWB/general/chargemode_config/surplus/vehicle/switch_off_threshold": 50,
+ "openWB/general/chargemode_config/surplus/vehicle/switch_off_delay": 60,
+ "openWB/general/chargemode_config/surplus/vehicle/switch_on_delay": 30,
+ "openWB/general/chargemode_config/surplus/vehicle/switch_on_threshold": 1500,
+ "openWB/general/chargemode_config/surplus/feed_in_yield": 0,
+ "openWB/general/chargemode_config/surplus/vehicle/phase_switch_delay": 7,
+ "openWB/general/chargemode_config/surplus/vehicle/retry_failed_phase_switches": false,
+ "openWB/general/chargemode_config/surplus/consumer/switch_on_delay": 60,
+ "openWB/general/chargemode_config/surplus/consumer/switch_off_delay": 60,
+ "openWB/general/chargemode_config/surplus/consumer/switch_off_threshold": 0,
+ "openWB/general/chargemode_config/unbalanced_load": false,
+ "openWB/general/chargemode_config/unbalanced_load_limit": 18,
+ "openWB/general/control_interval": 10,
+ "openWB/general/extern": false,
+ "openWB/general/extern_display_mode": "primary",
+ "openWB/general/grid_protection_configured": true,
+ "openWB/general/http_api": false,
+ "openWB/general/legacy_smarthome_active": false,
+ "openWB/general/modbus_control": false,
+ "openWB/general/prices/cost_mode": "mix",
+ "openWB/general/prices/fixed_price": 0.0003,
+ "openWB/general/range_unit": "km",
+ "openWB/general/temporary_charge_templates_active": false,
+ "openWB/general/web_theme": {
+  "name": "Koala",
+  "type": "koala",
+  "official": true,
+  "userManagementSupported": true,
+  "configuration": {
+   "hide_standard_vehicle": false,
+   "history_chart_range": 3600,
+   "chargePoint_card_view_breakpoint": 4,
+   "vehicle_card_view_breakpoint": 4,
+   "chargePoint_table_search_input_field": false,
+   "vehicle_table_search_input_field": false,
+   "top_carousel_slide_order": [
+    "flow_diagram",
+    "history_chart",
+    "daily_totals",
+    "sankey_chart",
+    "forecast_price_chart"
+   ],
+   "show_price_badge": true
+  }
+ },
+ "openWB/graph/config/duration": 120,
+ "openWB/internal_chargepoint/0/data/parent_cp": null,
+ "openWB/internal_chargepoint/1/data/parent_cp": null,
+ "openWB/optional/ep/flexible_tariff/provider": {
+  "name": "Energy-Charts",
+  "type": "energycharts",
+  "official": true,
+  "configuration": {
+   "country": "DE-LU",
+   "surcharge": 0,
+   "net": true,
+   "tax": 19,
+   "price_cap": null
+  }
+ },
+ "openWB/optional/ep/grid_fee/provider": {
+  "type": null,
+  "configuration": {}
+ },
+ "openWB/optional/ep/pv_price/provider": {
+  "name": "Fester Preis für Erzeugung",
+  "type": "fixed_hours",
+  "official": false,
+  "configuration": {
+   "default_price": 0.00015,
+   "tariffs": []
+  }
+ },
+ "openWB/optional/ep/bat_price/provider": {
+  "name": "Fester Preis für Speicherentladung",
+  "type": "fixed_hours",
+  "official": false,
+  "configuration": {
+   "default_price": 0.0002,
+   "tariffs": []
+  }
+ },
+ "openWB/optional/ep/feed_in_price/provider": {
+  "name": "Feste Einspeisevergütung",
+  "type": "fixed_hours",
+  "official": false,
+  "configuration": {
+   "default_price": 8e-05,
+   "tariffs": []
+  }
+ },
+ "openWB/optional/ep/cp_price/provider": {
+  "name": "Fester Preis für Rückspeisung aus Ladepunkten",
+  "type": "fixed_hours",
+  "official": false,
+  "configuration": {
+   "default_price": 0.0,
+   "tariffs": []
+  }
+ },
+ "openWB/optional/forecast/configured": true,
+ "openWB/optional/forecast/provider": {
+  "name": "Open-Meteo PV Forecast",
+  "type": "open_meteo",
+  "official": false,
+  "configuration": {
+   "latitude": 51.48,
+   "longitude": 7.22,
+   "timezone": "Europe/Berlin",
+   "system_loss": 0.14,
+   "strings": []
+  }
+ },
+ "openWB/optional/int_display/active": true,
+ "openWB/optional/int_display/detected": true,
+ "openWB/optional/int_display/on_if_plugged_in": true,
+ "openWB/optional/int_display/pin_active": false,
+ "openWB/optional/int_display/pin_code": "0000",
+ "openWB/optional/int_display/standby": 60,
+ "openWB/optional/int_display/rotation": 0,
+ "openWB/optional/int_display/theme": {
+  "name": "Native",
+  "type": "native",
+  "official": true,
+  "userManagementSupported": false,
+  "configuration": {
+   "default_view": "dashboard",
+   "default_view_timeout": 0,
+   "enable_dashboard_view": true,
+   "enable_energy_flow_view": true,
+   "enable_charge_points_view": true,
+   "enable_energy_graph_view": true,
+   "enable_pv_power_price_view": true,
+   "enable_consumers_view": true,
+   "enable_batteries_view": true,
+   "enable_dashboard_card_battery_sum": true,
+   "enable_dashboard_card_charge_point_sum": true,
+   "enable_dashboard_card_consumers": true,
+   "enable_dashboard_card_grid": true,
+   "enable_dashboard_card_home_consumption": true,
+   "enable_dashboard_card_inverter_sum": true,
+   "lock_changes": false,
+   "lock_changes_code": null,
+   "simple_charge_point_view": false
+  }
+ },
+ "openWB/optional/int_display/only_local_charge_points": false,
+ "openWB/optional/monitoring/config": {
+  "type": null,
+  "configuration": {}
+ },
+ "openWB/optional/ocpp/config": {
+  "active": false,
+  "url": null,
+  "version": "ocpp1.6"
+ },
+ "openWB/optional/rfid/active": true,
+ "openWB/pv/config/configured": true,
+ "openWB/system/backup_password": null,
+ "openWB/system/backup_cloud/config": {
+  "type": null,
+  "configuration": {}
+ },
+ "openWB/system/backup_cloud/backup_before_update": true,
+ "openWB/system/current_branch": "Release",
+ "openWB/system/current_commit": "2026-12-23 12:00:00 [demo]",
+ "openWB/system/installAssistantDone": true,
+ "openWB/system/dataprotection_acknowledged": true,
+ "openWB/system/update_feedback": false,
+ "openWB/system/datastore_version": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  155,
+  156,
+  157,
+  158,
+  159,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171
+ ],
+ "openWB/system/usage_terms_acknowledged": true,
+ "openWB/system/debug_level": 30,
+ "openWB/system/device/module_update_completed": true,
+ "openWB/system/hostname": "openwb-demo",
+ "openWB/system/ip_address": "192.168.1.20",
+ "openWB/system/mqtt/valid_partner_ids": [],
+ "openWB/system/mac_address": "00:00:00:00:00:00",
+ "openWB/system/pnp_ip": {
+  "address": "192.168.193.250",
+  "prefix": 24
+ },
+ "openWB/system/python_runtime_version": "3.13.18",
+ "openWB/system/release_train": "master",
+ "openWB/system/secondary_auto_update": true,
+ "openWB/system/serial_number": "demo",
+ "openWB/system/security/user_management_active": false,
+ "openWB/system/security/access_allowed": true,
+ "openWB/system/security/access/Settings": true,
+ "openWB/system/security/access/Status": true,
+ "openWB/system/security/access/ChargeLog": true,
+ "openWB/system/security/access/Chart": true,
+ "openWB/system/security/access/GeneralConfiguration": true,
+ "openWB/system/security/access/DisplayConfiguration": true,
+ "openWB/system/security/access/IdentificationConfiguration": true,
+ "openWB/system/security/access/GeneralChargeConfiguration": true,
+ "openWB/system/security/access/SurplusChargeConfiguration": true,
+ "openWB/system/security/access/ActiveBatControlConfiguration": true,
+ "openWB/system/security/access/HardwareInstallation": true,
+ "openWB/system/security/access/LoadManagementConfiguration": true,
+ "openWB/system/security/access/ForecastConfiguration": true,
+ "openWB/system/security/access/ElectricityPricesConfiguration": true,
+ "openWB/system/security/access/ChargePointInstallation": true,
+ "openWB/system/security/access/VehicleConfiguration": true,
+ "openWB/system/security/access/ConsumerConfiguration": true,
+ "openWB/system/security/access/IoConfiguration": true,
+ "openWB/system/security/access/LegacySmartHomeConfiguration": true,
+ "openWB/system/security/access/InstallAssistant": true,
+ "openWB/system/security/access/TenantEnergyConfiguration": true,
+ "openWB/system/security/access/CloudConfiguration": true,
+ "openWB/system/security/access/MqttBridgeConfiguration": true,
+ "openWB/system/security/access/DebugConfiguration": true,
+ "openWB/system/security/access/Support": true,
+ "openWB/system/security/access/DataManagement": true,
+ "openWB/system/security/access/SecurityConfiguration": true,
+ "openWB/system/security/access/SystemConfiguration": true,
+ "openWB/system/security/access/LegalSettings": true,
+ "openWB/system/configurable/backup_clouds": [
+  {
+   "value": null,
+   "text": "- keine Backup-Cloud -",
+   "defaults": {
+    "type": null,
+    "configuration": {}
+   }
+  },
+  {
+   "value": "nextcloud",
+   "text": "NextCloud",
+   "defaults": {
+    "name": "NextCloud",
+    "type": "nextcloud",
+    "official": true,
+    "configuration": {
+     "ip_address": null,
+     "user": null,
+     "password": null,
+     "max_backups": null,
+     "base_path": null
+    }
+   }
+  },
+  {
+   "value": "nfs",
+   "text": "Nfs",
+   "defaults": {
+    "name": "Nfs",
+    "type": "nfs",
+    "official": false,
+    "configuration": {
+     "nfs_share": null
+    }
+   }
+  },
+  {
+   "value": "onedrive",
+   "text": "OneDrive",
+   "defaults": {
+    "name": "OneDrive",
+    "type": "onedrive",
+    "official": false,
+    "configuration": {
+     "backuppath": "/openWB/Backup/",
+     "persistent_tokencache": null,
+     "authurl": null,
+     "authcode": null,
+     "scope": [
+      "https://graph.microsoft.com/Files.ReadWrite"
+     ],
+     "authority": "https://login.microsoftonline.com/consumers/",
+     "clientID": "e529d8d2-3b0f-4ae4-b2ba-2d9a2bba55b2",
+     "flow": null
+    }
+   }
+  },
+  {
+   "value": "samba",
+   "text": "Samba",
+   "defaults": {
+    "name": "Samba",
+    "type": "samba",
+    "official": false,
+    "configuration": {
+     "smb_path": "/",
+     "smb_server": null,
+     "smb_share": null,
+     "smb_user": null,
+     "smb_password": null,
+     "max_backups": null
+    }
+   }
+  }
+ ],
+ "openWB/system/configurable/web_themes": [
+  {
+   "value": "standard_legacy",
+   "text": "Classic",
+   "official": true,
+   "defaults": {
+    "name": "Classic",
+    "type": "standard_legacy",
+    "official": true,
+    "userManagementSupported": false,
+    "configuration": {
+     "history_chart_range": 3600000
+    }
+   }
+  },
+  {
+   "value": "colors",
+   "text": "Colors",
+   "official": false,
+   "defaults": {
+    "name": "Colors",
+    "type": "colors",
+    "official": false,
+    "userManagementSupported": false,
+    "configuration": {
+     "displayMode": "dark",
+     "smartHomeColors": "normal",
+     "liveGraphDuration": 3600,
+     "showGrid": false,
+     "decimalPlaces": 1,
+     "showRelativeArcs": false,
+     "showInverters": true,
+     "showVehicles": false,
+     "showCounters": false,
+     "showPrices": false,
+     "alternativeEnergy": false,
+     "showStandardVehicle": false,
+     "lowerPriceBound": 0.0,
+     "upperPriceBound": 0.0
+    }
+   }
+  },
+  {
+   "value": "koala",
+   "text": "Koala",
+   "official": true,
+   "defaults": {
+    "name": "Koala",
+    "type": "koala",
+    "official": true,
+    "userManagementSupported": true,
+    "configuration": {
+     "hide_standard_vehicle": false,
+     "history_chart_range": 3600,
+     "chargePoint_card_view_breakpoint": 4,
+     "vehicle_card_view_breakpoint": 4,
+     "chargePoint_table_search_input_field": false,
+     "vehicle_table_search_input_field": false,
+     "top_carousel_slide_order": [
+      "flow_diagram",
+      "history_chart",
+      "daily_totals",
+      "sankey_chart",
+      "forecast_price_chart"
+     ],
+     "show_price_badge": true
+    }
+   }
+  },
+  {
+   "value": "quartz",
+   "text": "Quartz",
+   "official": false,
+   "defaults": {
+    "name": "Quartz",
+    "type": "quartz",
+    "official": false,
+    "userManagementSupported": true,
+    "configuration": {}
+   }
+  }
+ ],
+ "openWB/system/configurable/display_themes": [
+  {
+   "value": "cards",
+   "text": "Cards",
+   "official": true,
+   "defaults": {
+    "name": "Cards",
+    "type": "cards",
+    "official": true,
+    "userManagementSupported": true,
+    "configuration": {
+     "lock_changes": false,
+     "lock_changes_code": null,
+     "default_view": "dashboard",
+     "default_view_timeout": 0,
+     "enable_dashboard_view": true,
+     "enable_dashboard_card_grid": true,
+     "enable_dashboard_card_home_consumption": true,
+     "enable_dashboard_card_battery_sum": true,
+     "enable_dashboard_card_inverter_sum": true,
+     "enable_dashboard_card_charge_point_sum": true,
+     "enable_dashboard_card_vehicles": true,
+     "enable_energy_flow_view": true,
+     "enable_charge_points_view": true,
+     "simple_charge_point_view": false,
+     "enable_status_view": true
+    }
+   }
+  },
+  {
+   "value": "colors",
+   "text": "Colors",
+   "official": false,
+   "defaults": {
+    "name": "Colors",
+    "type": "colors",
+    "official": false,
+    "userManagementSupported": false,
+    "configuration": {
+     "lock_changes": false,
+     "lock_changes_code": null
+    }
+   }
+  },
+  {
+   "value": "native",
+   "text": "Native",
+   "official": true,
+   "defaults": {
+    "name": "Native",
+    "type": "native",
+    "official": true,
+    "userManagementSupported": false,
+    "configuration": {
+     "default_view": "dashboard",
+     "default_view_timeout": 0,
+     "enable_dashboard_view": true,
+     "enable_energy_flow_view": true,
+     "enable_charge_points_view": true,
+     "enable_energy_graph_view": true,
+     "enable_pv_power_price_view": true,
+     "enable_consumers_view": true,
+     "enable_batteries_view": true,
+     "enable_dashboard_card_battery_sum": true,
+     "enable_dashboard_card_charge_point_sum": true,
+     "enable_dashboard_card_consumers": true,
+     "enable_dashboard_card_grid": true,
+     "enable_dashboard_card_home_consumption": true,
+     "enable_dashboard_card_inverter_sum": true,
+     "lock_changes": false,
+     "lock_changes_code": null,
+     "simple_charge_point_view": false
+    }
+   }
+  },
+  {
+   "value": "url_display",
+   "text": "URL Display",
+   "official": false,
+   "defaults": {
+    "name": "URL Display",
+    "type": "url_display",
+    "official": false,
+    "userManagementSupported": false,
+    "configuration": {
+     "url": ""
+    }
+   }
+  }
+ ],
+ "openWB/system/configurable/forecasts": [
+  {
+   "value": null,
+   "text": "- kein Anbieter -",
+   "defaults": {
+    "type": null,
+    "configuration": {}
+   }
+  },
+  {
+   "value": "forecast_solar",
+   "text": "Forecast.Solar",
+   "defaults": {
+    "name": "Forecast.Solar",
+    "type": "forecast_solar",
+    "official": false,
+    "configuration": {
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "api_key": null,
+     "strings": []
+    }
+   }
+  },
+  {
+   "value": "open_meteo",
+   "text": "Open-Meteo PV Forecast",
+   "defaults": {
+    "name": "Open-Meteo PV Forecast",
+    "type": "open_meteo",
+    "official": false,
+    "configuration": {
+     "latitude": 0.0,
+     "longitude": 0.0,
+     "timezone": "Europe/Berlin",
+     "system_loss": 0.14,
+     "strings": []
+    }
+   }
+  },
+  {
+   "value": "pvnode",
+   "text": "pvnode V2",
+   "defaults": {
+    "name": "pvnode V2",
+    "type": "pvnode",
+    "official": false,
+    "configuration": {
+     "api_key": null,
+     "plant_id": null
+    }
+   }
+  }
+ ],
+ "openWB/system/configurable/flexible_tariffs": [
+  {
+   "value": null,
+   "text": "- kein Anbieter -",
+   "defaults": {
+    "type": null,
+    "configuration": {}
+   }
+  },
+  {
+   "value": "awattar",
+   "text": "aWATTar/tado° HOURLY",
+   "defaults": {
+    "name": "aWATTar/tado° HOURLY",
+    "type": "awattar",
+    "official": true,
+    "configuration": {
+     "country": "de",
+     "net": true,
+     "fix": 1.5e-05,
+     "proportional": 3,
+     "tax": 20
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "ekz",
+   "text": "EKZ (CH)",
+   "defaults": {
+    "name": "EKZ (CH)",
+    "type": "ekz",
+    "official": false,
+    "configuration": {
+     "country": "ch",
+     "unit": "Rp"
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "energycharts",
+   "text": "Energy-Charts",
+   "defaults": {
+    "name": "Energy-Charts",
+    "type": "energycharts",
+    "official": true,
+    "configuration": {
+     "country": "DE-LU",
+     "surcharge": 0,
+     "net": true,
+     "tax": 19,
+     "price_cap": null
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "ews_schoenau",
+   "text": "EWS Schönau Ökostrom Dynamisch",
+   "defaults": {
+    "name": "EWS Schönau Ökostrom Dynamisch",
+    "type": "ews_schoenau",
+    "official": false,
+    "configuration": {
+     "api_key": null
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "fixed_price",
+   "text": "Fester Preis",
+   "defaults": {
+    "name": "Fester Preis",
+    "type": "fixed_price",
+    "official": true,
+    "configuration": {
+     "default_price": 0.0003
+    }
+   },
+   "price_type": "fixed"
+  },
+  {
+   "value": "groupe_e",
+   "text": "Groupe E (CH)",
+   "defaults": {
+    "name": "Groupe E (CH)",
+    "type": "groupe_e",
+    "official": false,
+    "configuration": {
+     "country": "ch",
+     "unit": "Rp"
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "naturstrom",
+   "text": "Naturstrom",
+   "defaults": {
+    "name": "Naturstrom",
+    "type": "naturstrom",
+    "official": true,
+    "configuration": {
+     "token": {
+      "access_token": null,
+      "refresh_token": null,
+      "token_type": null,
+      "expires": null,
+      "created_at": null
+     },
+     "account_id": null,
+     "account_name": null
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "octopusenergy",
+   "text": "Octopus Energy Deutschland",
+   "defaults": {
+    "name": "Octopus Energy Deutschland",
+    "type": "octopusenergy",
+    "official": false,
+    "configuration": {
+     "email": null,
+     "accountId": null,
+     "password": null
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "ostrom",
+   "text": "ostrom",
+   "defaults": {
+    "name": "ostrom",
+    "type": "ostrom",
+    "official": false,
+    "configuration": {
+     "client_id": null,
+     "client_secret": null,
+     "zip": null
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "rabot",
+   "text": "Rabot",
+   "defaults": {
+    "name": "Rabot",
+    "type": "rabot",
+    "official": true,
+    "configuration": {
+     "customer_number": null,
+     "contract_number": null
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "smart_energy",
+   "text": "smartEnergy",
+   "defaults": {
+    "name": "smartEnergy",
+    "type": "smart_energy",
+    "official": true,
+    "configuration": {}
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "tibber",
+   "text": "Tibber",
+   "defaults": {
+    "name": "Tibber",
+    "type": "tibber",
+    "official": true,
+    "configuration": {
+     "token": null,
+     "home_id": null
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "westfalen_wind",
+   "text": "WestfalenWind",
+   "defaults": {
+    "name": "WestfalenWind",
+    "type": "westfalen_wind",
+    "official": true,
+    "configuration": {
+     "username": null,
+     "password": null,
+     "contract_id": null,
+     "token": {
+      "access_token": null,
+      "refresh_token": null,
+      "token_type": null,
+      "expires": null,
+      "created_at": null
+     }
+    }
+   },
+   "price_type": "dynamic"
+  },
+  {
+   "value": "fixed_hours",
+   "text": "Zeitabhängiger Tarif (HT/NT)",
+   "defaults": {
+    "name": "Zeitabhängiger Tarif (HT/NT)",
+    "type": "fixed_hours",
+    "official": false,
+    "configuration": {
+     "default_price": 0,
+     "tariffs": []
+    }
+   },
+   "price_type": "time_dependent"
+  }
+ ],
+ "openWB/system/configurable/grid_fees": [
+  {
+   "value": null,
+   "text": "- kein Anbieter -",
+   "defaults": {
+    "type": null,
+    "configuration": {}
+   }
+  },
+  {
+   "value": "fixed_hours",
+   "text": "Feste Netzentgelte (z.B. §14a EnWG Modul 3)",
+   "defaults": {
+    "name": "Feste Netzentgelte (z.B. §14a EnWG Modul 3)",
+    "type": "fixed_hours",
+    "official": false,
+    "configuration": {
+     "default_price": 0,
+     "tariffs": [],
+     "included_in_tariff": true
+    }
+   }
+  }
+ ],
+ "openWB/system/configurable/soc_modules": [
+  {
+   "value": null,
+   "text": "- kein SoC Modul -",
+   "defaults": {
+    "type": null,
+    "configuration": {}
+   }
+  },
+  {
+   "value": "bmw_cardata",
+   "text": "BMW CarData",
+   "defaults": {
+    "name": "BMW CarData",
+    "type": "bmw_cardata",
+    "official": false,
+    "configuration": {
+     "client_id": "",
+     "vin": "",
+     "calculate_soc": false,
+     "access_token": "",
+     "refresh_token": "",
+     "expires_at": 0,
+     "container_id": "",
+     "auth_user_code": "",
+     "auth_verification_uri": "",
+     "auth_device_code": "",
+     "auth_code_verifier": "",
+     "auth_expires_at": 0,
+     "auth_connected": false
+    }
+   }
+  },
+  {
+   "value": "byd",
+   "text": "BYD",
+   "defaults": {
+    "name": "BYD",
+    "type": "byd",
+    "official": false,
+    "configuration": {
+     "username": "",
+     "password": "",
+     "vin": "",
+     "country_code": "DE",
+     "energy_type": "ev",
+     "identifier_type": "0",
+     "device_fingerprint": ""
+    }
+   }
+  },
+  {
+   "value": "evcc",
+   "text": "EVCC",
+   "defaults": {
+    "name": "EVCC",
+    "type": "evcc",
+    "official": false,
+    "configuration": {
+     "vehicle_id": null,
+     "calculate_soc": false,
+     "user_id": null,
+     "password": null,
+     "sponsor_token": null,
+     "vehicle_type": null,
+     "VIN": ""
+    }
+   }
+  },
+  {
+   "value": "evnotify",
+   "text": "EVNotify",
+   "defaults": {
+    "name": "EVNotify",
+    "type": "evnotify",
+    "official": false,
+    "configuration": {
+     "id": 0,
+     "akey": null,
+     "token": null
+    }
+   }
+  },
+  {
+   "value": "homeassistant",
+   "text": "HomeAssistant",
+   "defaults": {
+    "name": "HomeAssistant",
+    "type": "homeassistant",
+    "official": true,
+    "configuration": {
+     "calculate_soc": false,
+     "url": null,
+     "token": null,
+     "entity_soc": null,
+     "entity_range": null,
+     "entity_odometer": null
+    }
+   }
+  },
+  {
+   "value": "http",
+   "text": "HTTP SOC Module",
+   "defaults": {
+    "name": "HTTP SOC Module",
+    "type": "http",
+    "official": true,
+    "configuration": {
+     "soc_url": null,
+     "range_url": null,
+     "calculate_soc": false
+    }
+   }
+  },
+  {
+   "value": "iobroker",
+   "text": "ioBroker",
+   "defaults": {
+    "name": "ioBroker",
+    "type": "iobroker",
+    "official": false,
+    "configuration": {
+     "calculate_soc": false,
+     "url": null,
+     "user": null,
+     "password": null,
+     "state_soc": null,
+     "state_range": null,
+     "state_odometer": null,
+     "timeout": 5
+    }
+   }
+  },
+  {
+   "value": "json",
+   "text": "JSON",
+   "defaults": {
+    "name": "JSON",
+    "type": "json",
+    "official": true,
+    "configuration": {
+     "url": null,
+     "soc_pattern": null,
+     "range_pattern": null,
+     "timestamp_pattern": null,
+     "odometer_pattern": null,
+     "timeout": null,
+     "calculate_soc": false
+    }
+   }
+  },
+  {
+   "value": "kia",
+   "text": "KIA / Hyundai (experimental)",
+   "defaults": {
+    "name": "KIA / Hyundai (experimental)",
+    "type": "kia",
+    "official": false,
+    "configuration": {
+     "user_id": null,
+     "password": null,
+     "pin": null,
+     "vin": null
+    }
+   }
+  },
+  {
+   "value": "manual",
+   "text": "Manueller SoC",
+   "defaults": {
+    "name": "Manueller SoC",
+    "type": "manual",
+    "official": true,
+    "configuration": {
+     "reset_after_unplug": false
+    }
+   }
+  },
+  {
+   "value": "saic_ismart",
+   "text": "MG iSMART (SAIC)",
+   "defaults": {
+    "name": "MG iSMART (SAIC)",
+    "type": "saic_ismart",
+    "official": false,
+    "configuration": {
+     "username": "",
+     "password": "",
+     "username_is_email": true,
+     "phone_country_code": null,
+     "vin": "",
+     "region": "eu"
+    }
+   }
+  },
+  {
+   "value": "mqtt",
+   "text": "MQTT",
+   "defaults": {
+    "name": "MQTT",
+    "type": "mqtt",
+    "official": true,
+    "configuration": {
+     "calculate_soc": false
+    }
+   }
+  },
+  {
+   "value": "myskoda",
+   "text": "MyŠkoda (Public API)",
+   "defaults": {
+    "name": "MyŠkoda (Public API)",
+    "type": "myskoda",
+    "official": false,
+    "configuration": {
+     "api_key": "",
+     "vin": "",
+     "calculate_soc": false,
+     "key_expires_at": ""
+    }
+   }
+  },
+  {
+   "value": "nissanconnect",
+   "text": "Nissan – MyNISSAN EU (experimental)",
+   "defaults": {
+    "name": "Nissan – MyNISSAN EU (experimental)",
+    "type": "nissanconnect",
+    "official": false,
+    "configuration": {
+     "user_id": null,
+     "password": null,
+     "vin": null
+    }
+   }
+  },
+  {
+   "value": "ovms",
+   "text": "OVMS",
+   "defaults": {
+    "name": "OVMS",
+    "type": "ovms",
+    "official": false,
+    "configuration": {
+     "server_url": "https://ovms.dexters-web.de:6869",
+     "user_id": null,
+     "password": null,
+     "vehicleId": null,
+     "token": null
+    }
+   }
+  },
+  {
+   "value": "pleos",
+   "text": "Pleos (Hyundai/Kia/Genesis)",
+   "defaults": {
+    "name": "Pleos (Hyundai/Kia/Genesis)",
+    "type": "pleos",
+    "official": false,
+    "configuration": {
+     "brand": null,
+     "client_id": null,
+     "client_secret": null,
+     "vin": null,
+     "token": {
+      "access_token": null,
+      "expires_in": 0,
+      "created_at": 0
+     }
+    }
+   }
+  },
+  {
+   "value": "polestar",
+   "text": "Polestar2",
+   "defaults": {
+    "name": "Polestar2",
+    "type": "polestar",
+    "official": false,
+    "configuration": {
+     "user_id": null,
+     "password": null,
+     "vin": null
+    }
+   }
+  },
+  {
+   "value": "porsche",
+   "text": "Porsche Connect",
+   "defaults": {
+    "name": "Porsche Connect",
+    "type": "porsche",
+    "official": false,
+    "configuration": {
+     "email": null,
+     "vin": null,
+     "calculate_soc": false,
+     "access_token": "",
+     "refresh_token": "",
+     "expires_at": 0
+    }
+   }
+  },
+  {
+   "value": "psacc",
+   "text": "PSA Car Controller",
+   "defaults": {
+    "name": "PSA Car Controller",
+    "type": "psacc",
+    "official": false,
+    "configuration": {
+     "soc_pattern": ".energy[0].level",
+     "range_pattern": ".energy[0].autonomy",
+     "timestamp_pattern": ".energy[0].updated_at",
+     "odometer_pattern": ".timed_odometer.mileage",
+     "timeout": 10,
+     "calculate_soc": true,
+     "psacc_server_or_ip": null,
+     "psacc_port": null,
+     "vehicle_vin": null
+    }
+   }
+  },
+  {
+   "value": "renault",
+   "text": "Renault",
+   "defaults": {
+    "name": "Renault",
+    "type": "renault",
+    "official": false,
+    "configuration": {
+     "user_id": null,
+     "password": null,
+     "country": null,
+     "vin": null
+    }
+   }
+  },
+  {
+   "value": "smarthello",
+   "text": "Smart Hello (#1, #3)",
+   "defaults": {
+    "name": "Smart Hello (#1, #3)",
+    "type": "smarthello",
+    "official": false,
+    "configuration": {
+     "user_id": null,
+     "password": null,
+     "vin": null,
+     "sessioncache": null
+    }
+   }
+  },
+  {
+   "value": "tesla",
+   "text": "Tesla",
+   "defaults": {
+    "name": "Tesla",
+    "type": "tesla",
+    "official": false,
+    "configuration": {
+     "tesla_ev_num": 0,
+     "token": {
+      "refresh_token": null,
+      "access_token": null,
+      "expires_in": 0,
+      "created_at": 0
+     }
+    }
+   }
+  },
+  {
+   "value": "tronity",
+   "text": "Tronity",
+   "defaults": {
+    "name": "Tronity",
+    "type": "tronity",
+    "official": true,
+    "configuration": {
+     "vehicle_id": null,
+     "client_id": null,
+     "client_secret": null,
+     "access_token": null,
+     "calculate_soc": false
+    }
+   }
+  },
+  {
+   "value": "vweuda",
+   "text": "VWEUDA",
+   "defaults": {
+    "name": "VWEUDA",
+    "type": "vweuda",
+    "official": false,
+    "configuration": {
+     "user_id": null,
+     "password": null,
+     "vin": null,
+     "calculate_soc": false
+    }
+   }
+  }
+ ],
+ "openWB/system/configurable/devices_components": {
+  "vendors": {
+   "group_name": "andere Hersteller",
+   "vendors": {
+    "janitza": {
+     "vendor_name": "Janitza",
+     "devices": {
+      "janitza": {
+       "device_name": "Janitza",
+       "components": {
+        "bat": {
+         "component_name": "Janitza Speicher-Zähler"
+        },
+        "counter": {
+         "component_name": "Janitza Zähler"
+        },
+        "inverter": {
+         "component_name": "Janitza PV-Zähler"
+        }
+       }
+      }
+     }
+    },
+    "batterx": {
+     "vendor_name": "Batterx",
+     "devices": {
+      "batterx": {
+       "device_name": "BatterX",
+       "components": {
+        "bat": {
+         "component_name": "BatterX Speicher"
+        },
+        "counter": {
+         "component_name": "BatterX Zähler"
+        },
+        "inverter": {
+         "component_name": "BatterX Wechselrichter"
+        },
+        "external_inverter": {
+         "component_name": "BatterX externer Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "solakon": {
+     "vendor_name": "Solakon",
+     "devices": {
+      "solakon_one": {
+       "device_name": "Solakon One",
+       "components": {
+        "bat": {
+         "component_name": "Solakon One Speicher"
+        },
+        "counter": {
+         "component_name": "Solakon One Zähler"
+        },
+        "inverter": {
+         "component_name": "Solakon One Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "zendure": {
+     "vendor_name": "Zendure",
+     "devices": {
+      "zendure": {
+       "device_name": "Zendure",
+       "components": {
+        "bat": {
+         "component_name": "Zendure Speicher"
+        },
+        "counter": {
+         "component_name": "Zendure Zähler"
+        },
+        "inverter": {
+         "component_name": "Zendure Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "idm": {
+     "vendor_name": "IDM",
+     "devices": {
+      "idm": {
+       "device_name": "IDM",
+       "components": {
+        "counter": {
+         "component_name": "IDM Zähler"
+        }
+       }
+      }
+     }
+    },
+    "deye": {
+     "vendor_name": "Deye/Jinko",
+     "devices": {
+      "deye": {
+       "device_name": "Deye/Jinko (Anbindung per Modbus)",
+       "components": {
+        "bat": {
+         "component_name": "Deye/Jinko Speicher"
+        },
+        "counter": {
+         "component_name": "Deye/Jinko Zähler"
+        },
+        "inverter": {
+         "component_name": "Deye/Jinko Wechselrichter"
+        }
+       }
+      },
+      "deye_solarman": {
+       "device_name": "Deye/Jinko (Anbindung per LSW Dongle)",
+       "components": {
+        "bat": {
+         "component_name": "Deye/Jinko Speicher"
+        },
+        "counter": {
+         "component_name": "Deye/Jinko Zähler"
+        },
+        "inverter": {
+         "component_name": "Deye/Jinko Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "avm": {
+     "vendor_name": "AVM Fritz!Box",
+     "devices": {
+      "avm": {
+       "device_name": "AVM Fritz!Box",
+       "components": {
+        "counter": {
+         "component_name": "Avm Zähler"
+        }
+       }
+      }
+     }
+    },
+    "upower": {
+     "vendor_name": "UPower",
+     "devices": {
+      "upower": {
+       "device_name": "UPower",
+       "components": {
+        "bat": {
+         "component_name": "UPower Speicher"
+        },
+        "counter": {
+         "component_name": "UPower Zähler"
+        },
+        "inverter": {
+         "component_name": "UPower Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "tasmota": {
+     "vendor_name": "Tasmota",
+     "devices": {
+      "tasmota": {
+       "device_name": "Tasmota",
+       "components": {
+        "bat": {
+         "component_name": "Tasmota Speicherzähler"
+        },
+        "counter": {
+         "component_name": "Tasmota Zähler"
+        },
+        "inverter": {
+         "component_name": "Tasmota Wechselrichterzähler"
+        }
+       }
+      }
+     }
+    },
+    "sungrow": {
+     "vendor_name": "Sungrow",
+     "devices": {
+      "sungrow_micro": {
+       "device_name": "Sungrow Microwechselrichter",
+       "components": {
+        "inverter": {
+         "component_name": "Sungrow Microwechselrichter SxxxxS"
+        }
+       }
+      },
+      "sungrow_ihm": {
+       "device_name": "Sungrow iHomeManager",
+       "components": {
+        "bat": {
+         "component_name": "Sungrow iHM Speicher"
+        },
+        "counter": {
+         "component_name": "Sungrow iHM Zähler"
+        },
+        "inverter": {
+         "component_name": "Sungrow iHM Wechselrichter"
+        }
+       }
+      },
+      "sungrow_sg": {
+       "device_name": "Sungrow SG",
+       "components": {
+        "counter": {
+         "component_name": "Sungrow SG Zähler"
+        },
+        "inverter": {
+         "component_name": "Sungrow SG Wechselrichter"
+        }
+       }
+      },
+      "sungrow_sh": {
+       "device_name": "Sungrow SH",
+       "components": {
+        "bat": {
+         "component_name": "Sungrow SH Speicher"
+        },
+        "counter": {
+         "component_name": "Sungrow SH Zähler"
+        },
+        "inverter": {
+         "component_name": "Sungrow SH Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "tesla": {
+     "vendor_name": "Tesla",
+     "devices": {
+      "tesla": {
+       "device_name": "Tesla",
+       "components": {
+        "bat": {
+         "component_name": "Tesla Speicher"
+        },
+        "counter": {
+         "component_name": "Tesla Zähler"
+        },
+        "inverter": {
+         "component_name": "Tesla Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "solar_watt": {
+     "vendor_name": "Solarwatt",
+     "devices": {
+      "solar_watt": {
+       "device_name": "Solarwatt/My Reserve",
+       "components": {
+        "bat": {
+         "component_name": "Solarwatt/My Reserve Speicher"
+        },
+        "counter": {
+         "component_name": "Solarwatt/My Reserve Zähler"
+        },
+        "inverter": {
+         "component_name": "Solarwatt/My Reserve Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "solar_log": {
+     "vendor_name": "Solar-Log",
+     "devices": {
+      "solar_log": {
+       "device_name": "Solar-Log",
+       "components": {
+        "counter": {
+         "component_name": "Solar-Log Zähler"
+        },
+        "inverter": {
+         "component_name": "Solar-Log Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "discovergy": {
+     "vendor_name": "inexogy (Discovergy)",
+     "devices": {
+      "discovergy": {
+       "device_name": "inexogy (Discovergy)",
+       "components": {
+        "counter": {
+         "component_name": "inexogy (Discovergy) Zähler"
+        },
+        "inverter": {
+         "component_name": "inexogy (Discovergy) Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "sunenergyxt": {
+     "vendor_name": "SunEnergyXT",
+     "devices": {
+      "sunenergyxt": {
+       "device_name": "SunEnergyXT 500 Series",
+       "components": {
+        "bat": {
+         "component_name": "SunEnergyXT Speicher"
+        }
+       }
+      }
+     }
+    },
+    "thermia": {
+     "vendor_name": "Thermia",
+     "devices": {
+      "thermia": {
+       "device_name": "Thermia",
+       "components": {
+        "counter": {
+         "component_name": "Thermia Zähler"
+        }
+       }
+      }
+     }
+    },
+    "mtec": {
+     "vendor_name": "M-Tec, Wattsonic, Solinteg",
+     "devices": {
+      "mtec": {
+       "device_name": "M-Tec, Wattsonic, Solinteg",
+       "components": {
+        "bat": {
+         "component_name": "M-Tec, Wattsonic, Solinteg Speicher"
+        },
+        "counter": {
+         "component_name": "M-Tec, Wattsonic, Solinteg Zähler"
+        },
+        "inverter": {
+         "component_name": "M-Tec, Wattsonic, Solinteg Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "algodue": {
+     "vendor_name": "Algodue",
+     "devices": {
+      "algodue": {
+       "device_name": "Algodue",
+       "components": {
+        "bat": {
+         "component_name": "Algodue Speicherzähler"
+        },
+        "counter": {
+         "component_name": "Algodue Zähler"
+        },
+        "inverter": {
+         "component_name": "Algodue Wechselrichterzähler"
+        }
+       }
+      }
+     }
+    },
+    "ecoflow": {
+     "vendor_name": "Ecoflow",
+     "devices": {
+      "stream": {
+       "device_name": "Ecoflow Stream",
+       "components": {
+        "bat": {
+         "component_name": "Ecoflow Stream Speicher"
+        },
+        "counter": {
+         "component_name": "Ecoflow Stream Zähler"
+        },
+        "inverter": {
+         "component_name": "Ecoflow Stream Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "sigenergy": {
+     "vendor_name": "Sigenergy",
+     "devices": {
+      "sigenergy": {
+       "device_name": "Sigenergy",
+       "components": {
+        "bat": {
+         "component_name": "Sigenergy Speicher"
+        },
+        "counter": {
+         "component_name": "Sigenergy Zähler"
+        },
+        "inverter": {
+         "component_name": "Sigenergy Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "powerdog": {
+     "vendor_name": "PowerDog",
+     "devices": {
+      "powerdog": {
+       "device_name": "Powerdog",
+       "components": {
+        "counter": {
+         "component_name": "Powerdog Zähler"
+        },
+        "inverter": {
+         "component_name": "Powerdog Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "youless": {
+     "vendor_name": "Youless",
+     "devices": {
+      "youless": {
+       "device_name": "Youless",
+       "components": {
+        "inverter": {
+         "component_name": "Youless LS120 Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "sonnen": {
+     "vendor_name": "Sonnen",
+     "devices": {
+      "sonnenbatterie": {
+       "device_name": "Sonnenbatterie",
+       "components": {
+        "bat": {
+         "component_name": "SonnenBatterie Speicher"
+        },
+        "counter": {
+         "component_name": "SonnenBatterie EVU-Zähler"
+        },
+        "counter_consumption": {
+         "component_name": "SonnenBatterie Verbrauchs-Zähler"
+        },
+        "inverter": {
+         "component_name": "SonnenBatterie Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "solarmax": {
+     "vendor_name": "Solarmax",
+     "devices": {
+      "solarmax": {
+       "device_name": "Solarmax",
+       "components": {
+        "bat": {
+         "component_name": "Solarmax MAX.STORAGE / MAX.STORAGE Ultimate Speicher"
+        },
+        "counter_maxstorage": {
+         "component_name": "Solarmax MAX.STORAGE / MAX.STORAGE Ultimate Zähler"
+        },
+        "inverter_maxstorage": {
+         "component_name": "Solarmax MAX.STORAGE / MAX.STORAGE Ultimate Wechselrichter"
+        },
+        "inverter": {
+         "component_name": "Solarmax Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "byd": {
+     "vendor_name": "BYD",
+     "devices": {
+      "byd": {
+       "device_name": "BYD",
+       "components": {
+        "bat": {
+         "component_name": "BYD Speicher"
+        }
+       }
+      }
+     }
+    },
+    "enphase": {
+     "vendor_name": "Enphase",
+     "devices": {
+      "enphase": {
+       "device_name": "Enphase",
+       "components": {
+        "bat": {
+         "component_name": "Enphase Speicher"
+        },
+        "counter": {
+         "component_name": "Enphase Zähler"
+        },
+        "inverter": {
+         "component_name": "Enphase Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "mystrom": {
+     "vendor_name": "mystrom",
+     "devices": {
+      "mystrom": {
+       "device_name": "mystrom",
+       "components": {
+        "counter": {
+         "component_name": "mystrom Zähler"
+        }
+       }
+      }
+     }
+    },
+    "fems": {
+     "vendor_name": "openEMS, Fenecon FEMS, CENTURIO, Kaco",
+     "devices": {
+      "fems": {
+       "device_name": "openEMS, Fenecon FEMS, CENTURIO 10, Kaco Hy-Control",
+       "components": {
+        "bat": {
+         "component_name": "openEMS, Fenecon FEMS, CENTURIO 10, Kaco Hy-Control Speicher"
+        },
+        "counter": {
+         "component_name": "openEMS, Fenecon FEMS, CENTURIO 10, Kaco Hy-Control Zähler"
+        },
+        "inverter": {
+         "component_name": "openEMS, Fenecon FEMS, CENTURIO 10, Kaco Hy-Control Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "sunways": {
+     "vendor_name": "Sunways",
+     "devices": {
+      "sunways": {
+       "device_name": "Sunways",
+       "components": {
+        "inverter": {
+         "component_name": "Sunways Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "marstek": {
+     "vendor_name": "Marstek",
+     "devices": {
+      "venus_c_e": {
+       "device_name": "Marstek Venus C, E",
+       "components": {
+        "bat": {
+         "component_name": "Marstek Venus C, E Speicher"
+        }
+       }
+      }
+     }
+    },
+    "solaredge": {
+     "vendor_name": "SolarEdge",
+     "devices": {
+      "solaredge": {
+       "device_name": "SolarEdge",
+       "components": {
+        "bat": {
+         "component_name": "SolarEdge Speicher"
+        },
+        "counter": {
+         "component_name": "SolarEdge Zähler"
+        },
+        "inverter": {
+         "component_name": "SolarEdge Wechselrichter"
+        },
+        "external_inverter": {
+         "component_name": "SolarEdge externer Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "huawei": {
+     "vendor_name": "Huawei",
+     "devices": {
+      "huawei_smartlogger": {
+       "device_name": "Huawei Smartlogger",
+       "components": {
+        "bat": {
+         "component_name": "Huawei Luna"
+        },
+        "counter": {
+         "component_name": "Huawei Zähler"
+        },
+        "inverter": {
+         "component_name": "Huawei Wechselrichter"
+        }
+       }
+      },
+      "huawei_emma": {
+       "device_name": "Huawei EMMA",
+       "components": {
+        "bat": {
+         "component_name": "Huawei EMMA Speicher"
+        },
+        "counter": {
+         "component_name": "Huawei EMMA Zähler"
+        },
+        "inverter": {
+         "component_name": "Huawei EMMA Wechselrichter"
+        }
+       }
+      },
+      "huawei": {
+       "device_name": "Huawei Hybrid Wechselrichter",
+       "components": {
+        "bat": {
+         "component_name": "Huawei Speicher"
+        },
+        "counter": {
+         "component_name": "Huawei Zähler"
+        },
+        "inverter": {
+         "component_name": "Huawei Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "azzurro_zcs": {
+     "vendor_name": "Azzurro ZCS",
+     "devices": {
+      "azzurro_zcs": {
+       "device_name": "Azzurro - ZCS/Sofar HYD3-6k 1P",
+       "components": {
+        "bat": {
+         "component_name": "ZCS Speicher"
+        },
+        "counter": {
+         "component_name": "ZCS Zähler"
+        },
+        "inverter": {
+         "component_name": "ZCS Wechselrichter"
+        }
+       }
+      },
+      "azzurro_zcs_3p": {
+       "device_name": "Azzurro - ZCS 3PH 12KTL",
+       "components": {
+        "pv_inverter": {
+         "component_name": "ZCS Azzurro Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "elgris": {
+     "vendor_name": "Elgris",
+     "devices": {
+      "elgris": {
+       "device_name": "Elgris",
+       "components": {
+        "bat": {
+         "component_name": "Elgris Smart Meter Speicher"
+        },
+        "counter": {
+         "component_name": "Elgris Smart Meter"
+        },
+        "inverter": {
+         "component_name": "Elgris Smart Meter Welchselrichter"
+        }
+       }
+      }
+     }
+    },
+    "fox_ess": {
+     "vendor_name": "Fox ESS",
+     "devices": {
+      "fox_ess_h3_smart": {
+       "device_name": "FoxEss H3 Smart",
+       "components": {
+        "bat": {
+         "component_name": "FoxEss H3 Smart Speicher"
+        },
+        "counter": {
+         "component_name": "FoxEss H3 Smart Zähler"
+        },
+        "inverter": {
+         "component_name": "FoxEss H3 Smart Wechselrichter"
+        }
+       }
+      },
+      "fox_ess": {
+       "device_name": "FoxESS H3",
+       "components": {
+        "bat": {
+         "component_name": "FoxESS H3 Speicher"
+        },
+        "counter": {
+         "component_name": "FoxESS H3 Zähler"
+        },
+        "inverter": {
+         "component_name": "FoxESS H3 Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "growatt": {
+     "vendor_name": "Growatt",
+     "devices": {
+      "growatt": {
+       "device_name": "Growatt",
+       "components": {
+        "bat": {
+         "component_name": "Growatt Speicher"
+        },
+        "counter": {
+         "component_name": "Growatt Zähler"
+        },
+        "inverter": {
+         "component_name": "Growatt Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "shelly": {
+     "vendor_name": "Shelly",
+     "devices": {
+      "shelly": {
+       "device_name": "Shelly",
+       "components": {
+        "bat": {
+         "component_name": "Shelly Speicher"
+        },
+        "counter": {
+         "component_name": "Shelly Zähler"
+        },
+        "inverter": {
+         "component_name": "Shelly Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "nibe": {
+     "vendor_name": "Nibe",
+     "devices": {
+      "nibe": {
+       "device_name": "Nibe S-Series",
+       "components": {
+        "counter": {
+         "component_name": "Nibe Zähler"
+        }
+       }
+      }
+     }
+    },
+    "fronius": {
+     "vendor_name": "Fronius",
+     "devices": {
+      "fronius_http_api": {
+       "device_name": "Fronius",
+       "components": {
+        "bat": {
+         "component_name": "Fronius Speicher"
+        },
+        "counter": {
+         "component_name": "Fronius Zähler"
+        },
+        "inverter": {
+         "component_name": "Fronius Wechselrichter"
+        },
+        "inverter_production_meter": {
+         "component_name": "Fronius Erzeugerzähler"
+        }
+       }
+      },
+      "fronius_sunspec": {
+       "device_name": "Fronius (Modbus/SunSpec)",
+       "components": {
+        "bat": {
+         "component_name": "Fronius SunSpec Speicher"
+        },
+        "counter": {
+         "component_name": "Fronius SunSpec Zähler"
+        },
+        "inverter": {
+         "component_name": "Fronius SunSpec Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "anker": {
+     "vendor_name": "Anker",
+     "devices": {
+      "smartmeter_gen2": {
+       "device_name": "Anker SOLIX Smart Meter Gen 2",
+       "components": {
+        "counter": {
+         "component_name": "Anker SOLIX Zähler"
+        }
+       }
+      },
+      "solarbank": {
+       "device_name": "Anker SOLIX Solarbank",
+       "components": {
+        "bat": {
+         "component_name": "Anker Speicher"
+        },
+        "inverter": {
+         "component_name": "Anker Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "rct": {
+     "vendor_name": "RCT Power",
+     "devices": {
+      "rct": {
+       "device_name": "RCT",
+       "components": {
+        "bat": {
+         "component_name": "RCT Speicher"
+        },
+        "counter": {
+         "component_name": "RCT Zähler"
+        },
+        "inverter": {
+         "component_name": "RCT Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "solis": {
+     "vendor_name": "Solis",
+     "devices": {
+      "solis": {
+       "device_name": "Solis",
+       "components": {
+        "bat": {
+         "component_name": "Solis Speicher"
+        },
+        "counter": {
+         "component_name": "Solis Zähler"
+        },
+        "inverter": {
+         "component_name": "Solis Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "victron": {
+     "vendor_name": "Victron",
+     "devices": {
+      "victron_3p75ct": {
+       "device_name": "Victron 3P75CT",
+       "components": {
+        "counter": {
+         "component_name": "Victron Zähler"
+        }
+       }
+      },
+      "victron": {
+       "device_name": "Victron",
+       "components": {
+        "bat": {
+         "component_name": "Victron Speicher"
+        },
+        "counter": {
+         "component_name": "Victron Zähler"
+        },
+        "inverter": {
+         "component_name": "Victron Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "ampere": {
+     "vendor_name": "Ampere",
+     "devices": {
+      "ampere": {
+       "device_name": "Ampere Pro",
+       "components": {
+        "bat": {
+         "component_name": "Ampere Speicher"
+        },
+        "counter": {
+         "component_name": "Ampere Pro Zähler"
+        },
+        "inverter": {
+         "component_name": "Ampere Pro Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "sma": {
+     "vendor_name": "SMA, Tesvolt",
+     "devices": {
+      "sma_sunny_boy": {
+       "device_name": "SMA Sunny Boy / Tripower / Tesvolt",
+       "components": {
+        "bat": {
+         "component_name": "SMA Sunny Boy / Tripower Hybrid / Tesvolt Speicher"
+        },
+        "counter": {
+         "component_name": "SMA Sunny Boy / Tripower Zähler"
+        },
+        "inverter": {
+         "component_name": "SMA Sunny Boy / Tripower Wechselrichter"
+        }
+       }
+      },
+      "sma_webbox": {
+       "device_name": "SMA Webbox",
+       "components": {
+        "inverter": {
+         "component_name": "SMA Wechselrichter Webbox"
+        }
+       }
+      },
+      "sma_sunny_island": {
+       "device_name": "SMA Sunny Island / Tripower X",
+       "components": {
+        "bat": {
+         "component_name": "SMA Sunny Island / Tripower X Speicher"
+        }
+       }
+      },
+      "sma_shm": {
+       "device_name": "SMA Sunny Home Manager 2.0, Energy Meter",
+       "components": {
+        "counter": {
+         "component_name": "SMA Sunny Home Manager 2.0, Energy Meter Zähler"
+        },
+        "inverter": {
+         "component_name": "SMA Sunny Home Manager 2.0, Energy Meter Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "kostal": {
+     "vendor_name": "Kostal",
+     "devices": {
+      "kostal_piko_ci": {
+       "device_name": "Kostal Piko CI",
+       "components": {
+        "counter": {
+         "component_name": "Kostal Piko CI Zähler"
+        },
+        "inverter": {
+         "component_name": "Kostal Piko CI Wechselrichter"
+        }
+       }
+      },
+      "kostal_sem": {
+       "device_name": "Kostal Smart Energy Meter oder TQ EM 410",
+       "components": {
+        "counter": {
+         "component_name": "Kostal Smart Energy Meter oder TQ EM 410 Zähler"
+        }
+       }
+      },
+      "kostal_plenticore": {
+       "device_name": "Kostal Plenticore",
+       "components": {
+        "bat": {
+         "component_name": "Kostal Plenticore Speicher"
+        },
+        "counter": {
+         "component_name": "Kostal Plenticore Zähler"
+        },
+        "inverter": {
+         "component_name": "Kostal Plenticore Wechselrichter"
+        }
+       }
+      },
+      "kostal_piko": {
+       "device_name": "Kostal Piko",
+       "components": {
+        "bat": {
+         "component_name": "Kostal Piko Speicher"
+        },
+        "counter": {
+         "component_name": "Kostal Piko Zähler"
+        },
+        "inverter": {
+         "component_name": "Kostal Piko Wechselrichter"
+        }
+       }
+      },
+      "kostal_steca": {
+       "device_name": "Kostal Piko MP oder Steca Grid Coolcept",
+       "components": {
+        "inverter": {
+         "component_name": "Kostal Piko MP oder Steca Grid Coolcept Wechselrichter"
+        }
+       }
+      },
+      "kostal_piko_old": {
+       "device_name": "Kostal Piko (alte Generation)",
+       "components": {
+        "inverter": {
+         "component_name": "Kostal Piko (alte Generation) Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "enecess": {
+     "vendor_name": "enecess",
+     "devices": {
+      "ecomain": {
+       "device_name": "EcoMain",
+       "components": {
+        "counter": {
+         "component_name": "EcoMain EVU-Zähler"
+        },
+        "inverter": {
+         "component_name": "EcoMain Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "keba": {
+     "vendor_name": "KEBA",
+     "devices": {
+      "keba_e10": {
+       "device_name": "KEBA KeContact E10",
+       "components": {
+        "counter": {
+         "component_name": "KEBA KeContact E10 EVU-Zähler"
+        }
+       }
+      }
+     }
+    },
+    "solar_world": {
+     "vendor_name": "SolarWorld",
+     "devices": {
+      "solar_world": {
+       "device_name": "SolarWorld",
+       "components": {
+        "counter": {
+         "component_name": "SolarWorld Zähler"
+        },
+        "inverter": {
+         "component_name": "SolarWorld Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "smartfox": {
+     "vendor_name": "Smartfox",
+     "devices": {
+      "smartfox": {
+       "device_name": "Smartfox",
+       "components": {
+        "counter": {
+         "component_name": "Smartfox Zähler"
+        }
+       }
+      }
+     }
+    },
+    "good_we": {
+     "vendor_name": "GoodWe",
+     "devices": {
+      "good_we": {
+       "device_name": "GoodWe ET-Serie",
+       "components": {
+        "bat": {
+         "component_name": "GoodWe Speicher"
+        },
+        "counter": {
+         "component_name": "GoodWe Zähler"
+        },
+        "inverter": {
+         "component_name": "GoodWe Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "lg": {
+     "vendor_name": "LG",
+     "devices": {
+      "lg": {
+       "device_name": "LG ESS V1.0",
+       "components": {
+        "bat": {
+         "component_name": "LG ESS V1.0 Speicher"
+        },
+        "counter": {
+         "component_name": "LG ESS V1.0 Zähler"
+        },
+        "inverter": {
+         "component_name": "LG ESS V1.0 Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "smart_me": {
+     "vendor_name": "Smart-me",
+     "devices": {
+      "smart_me": {
+       "device_name": "smart-me",
+       "components": {
+        "counter": {
+         "component_name": "smart-me Zähler"
+        },
+        "inverter": {
+         "component_name": "smart-me Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "vzlogger": {
+     "vendor_name": "VZLogger",
+     "devices": {
+      "vzlogger": {
+       "device_name": "VZLogger",
+       "components": {
+        "counter": {
+         "component_name": "VZLogger Zähler"
+        },
+        "inverter": {
+         "component_name": "VZLogger Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "powerfox": {
+     "vendor_name": "Powerfox",
+     "devices": {
+      "powerfox": {
+       "device_name": "Powerfox",
+       "components": {
+        "counter": {
+         "component_name": "Powerfox Zähler"
+        },
+        "inverter": {
+         "component_name": "Powerfox Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "benning": {
+     "vendor_name": "Benning",
+     "devices": {
+      "benning": {
+       "device_name": "Benning",
+       "components": {
+        "inverter": {
+         "component_name": "Benning Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "orno": {
+     "vendor_name": "Orno",
+     "devices": {
+      "orno": {
+       "device_name": "Orno WE-514",
+       "components": {
+        "counter": {
+         "component_name": "Orno Zähler"
+        }
+       }
+      }
+     }
+    },
+    "studer": {
+     "vendor_name": "Studer innotec",
+     "devices": {
+      "studer": {
+       "device_name": "Studer",
+       "components": {
+        "bat": {
+         "component_name": "Studer Speicher"
+        },
+        "inverter": {
+         "component_name": "Studer Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "chint": {
+     "vendor_name": "CHINT",
+     "devices": {
+      "chint": {
+       "device_name": "CHINT",
+       "components": {
+        "counter": {
+         "component_name": "CHINT DTSU666 Zähler"
+        }
+       }
+      }
+     }
+    },
+    "solar_view": {
+     "vendor_name": "SolarView",
+     "devices": {
+      "solar_view": {
+       "device_name": "SolarView",
+       "components": {
+        "counter": {
+         "component_name": "SolarView Zähler"
+        },
+        "inverter": {
+         "component_name": "SolarView Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "opendtu": {
+     "vendor_name": "OpenDTU",
+     "devices": {
+      "opendtu": {
+       "device_name": "Hoymiles über openDTU",
+       "components": {
+        "inverter": {
+         "component_name": "Hoymiles Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "siemens": {
+     "vendor_name": "Siemens",
+     "devices": {
+      "siemens_sentron": {
+       "device_name": "Siemens Sentron",
+       "components": {
+        "bat": {
+         "component_name": "Siemens Sentron Speicher-Zähler"
+        },
+        "counter": {
+         "component_name": "Siemens Sentron Zähler"
+        },
+        "inverter": {
+         "component_name": "Siemens Sentron PV-Zähler"
+        }
+       }
+      },
+      "siemens": {
+       "device_name": "Siemens",
+       "components": {
+        "bat": {
+         "component_name": "Siemens Speicher"
+        },
+        "counter": {
+         "component_name": "Siemens Zähler"
+        },
+        "inverter": {
+         "component_name": "Siemens Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "carlo_gavazzi": {
+     "vendor_name": "Carlo Gavazzi",
+     "devices": {
+      "carlo_gavazzi": {
+       "device_name": "Carlo Gavazzi",
+       "components": {
+        "counter": {
+         "component_name": "Carlo Gavazzi Zähler"
+        }
+       }
+      }
+     }
+    },
+    "alpha_ess": {
+     "vendor_name": "AlphaESS",
+     "devices": {
+      "alpha_ess": {
+       "device_name": "Alpha ESS",
+       "components": {
+        "bat": {
+         "component_name": "Alpha ESS Speicher"
+        },
+        "counter": {
+         "component_name": "Alpha ESS Zähler"
+        },
+        "inverter": {
+         "component_name": "Alpha ESS Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "solax": {
+     "vendor_name": "Solax",
+     "devices": {
+      "solax": {
+       "device_name": "Solax",
+       "components": {
+        "bat": {
+         "component_name": "Solax Speicher"
+        },
+        "counter": {
+         "component_name": "Solax Zähler"
+        },
+        "inverter": {
+         "component_name": "Solax Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "sofar": {
+     "vendor_name": "SofarSolar",
+     "devices": {
+      "sofar": {
+       "device_name": "SofarSolar",
+       "components": {
+        "bat": {
+         "component_name": "Sofar Speicher"
+        },
+        "counter": {
+         "component_name": "Sofar Zähler"
+        },
+        "inverter": {
+         "component_name": "Sofar Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "qcells": {
+     "vendor_name": "QCells",
+     "devices": {
+      "qcells": {
+       "device_name": "QCells ESS",
+       "components": {
+        "bat": {
+         "component_name": "QCells Speicher"
+        },
+        "counter": {
+         "component_name": "QCells Zähler"
+        },
+        "inverter": {
+         "component_name": "QCells Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "varta": {
+     "vendor_name": "Varta",
+     "devices": {
+      "varta": {
+       "device_name": "Varta",
+       "components": {
+        "bat_modbus": {
+         "component_name": "Speicher Varta Pulse, Element, Neo, u.a. (Abfrage per Modbus)"
+        },
+        "bat_api": {
+         "component_name": "Varta Speicher (Abfrage per API)"
+        },
+        "counter": {
+         "component_name": "Varta Zähler"
+        },
+        "inverter": {
+         "component_name": "Varta Wechselrichter"
+        }
+       }
+      }
+     }
+    },
+    "saxpower": {
+     "vendor_name": "SAX Power",
+     "devices": {
+      "saxpower": {
+       "device_name": "Saxpower",
+       "components": {
+        "bat": {
+         "component_name": "Saxpower Speicher"
+        },
+        "counter": {
+         "component_name": "Saxpower Zähler"
+        }
+       }
+      }
+     }
+    },
+    "kaco": {
+     "vendor_name": "Kaco",
+     "devices": {
+      "kaco_nh": {
+       "device_name": "Kaco NH",
+       "components": {
+        "bat": {
+         "component_name": "Kaco NH Speicher"
+        },
+        "counter": {
+         "component_name": "Kaco NH Zähler"
+        },
+        "inverter": {
+         "component_name": "KacoNH Wechselrichter"
+        }
+       }
+      },
+      "kaco_tx": {
+       "device_name": "Kaco Tx1 & Tx3 Serie",
+       "components": {
+        "inverter": {
+         "component_name": "Kaco Wechselrichter"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "openwb": {
+   "group_name": "openWB",
+   "vendors": {
+    "openwb": {
+     "vendor_name": "openWB",
+     "devices": {
+      "openwb_evu_kit": {
+       "device_name": "openWB EVU-Kit",
+       "components": {
+        "bat": {
+         "component_name": "Speicher-Zähler an openWB EVU-Kit"
+        },
+        "counter": {
+         "component_name": "openWB EVU-Kit"
+        },
+        "inverter": {
+         "component_name": "PV-Zähler an openWB EVU-Kit"
+        }
+       }
+      },
+      "openwb_flex_local": {
+       "device_name": "Verbrauchszähler mit lokaler Auslesung",
+       "components": {
+        "consumption_counter": {
+         "component_name": "openWB Lokaler Verbrauchszähler"
+        }
+       }
+      },
+      "openwb_pv_kit": {
+       "device_name": "openWB PV-Kit",
+       "components": {
+        "inverter": {
+         "component_name": "openWB PV-Kit"
+        }
+       }
+      },
+      "openwb_bat_kit": {
+       "device_name": "openWB Speicher-Kit",
+       "components": {
+        "bat": {
+         "component_name": "openWB Speicher-Kit"
+        }
+       }
+      },
+      "openwb_flex": {
+       "device_name": "openWB-Kit flex",
+       "components": {
+        "bat": {
+         "component_name": "openWB Speicher-Kit flex"
+        },
+        "counter": {
+         "component_name": "openWB EVU-Kit flex"
+        },
+        "consumption_counter": {
+         "component_name": "openWB Verbrauchszähler flex"
+        },
+        "inverter": {
+         "component_name": "openWB PV-Kit flex"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "generic": {
+   "group_name": "herstellerunabhängig",
+   "vendors": {
+    "generic": {
+     "vendor_name": "Universell",
+     "devices": {
+      "json": {
+       "device_name": "Json",
+       "components": {
+        "bat": {
+         "component_name": "Json Speicher"
+        },
+        "counter": {
+         "component_name": "Json Zähler"
+        },
+        "inverter": {
+         "component_name": "Json Wechselrichter"
+        }
+       }
+      },
+      "mqtt": {
+       "device_name": "MQTT",
+       "components": {
+        "bat": {
+         "component_name": "MQTT-Speicher"
+        },
+        "counter": {
+         "component_name": "MQTT-Zähler"
+        },
+        "inverter": {
+         "component_name": "MQTT-Wechselrichter"
+        }
+       }
+      },
+      "virtual": {
+       "device_name": "Virtuelles Gerät",
+       "components": {
+        "counter": {
+         "component_name": "Virtueller Zähler"
+        }
+       }
+      },
+      "modbus": {
+       "device_name": "Modbus",
+       "components": {
+        "bat": {
+         "component_name": "Universeller Modbus Batterie"
+        },
+        "counter": {
+         "component_name": "Universeller Modbus Zähler"
+        },
+        "inverter": {
+         "component_name": "Universeller Modbus Wechselrichter"
+        }
+       }
+      },
+      "http": {
+       "device_name": "HTTP",
+       "components": {
+        "bat": {
+         "component_name": "HTTP Speicher"
+        },
+        "counter": {
+         "component_name": "HTTP Zähler"
+        },
+        "inverter": {
+         "component_name": "HTTP Wechselrichter"
+        }
+       }
+      },
+      "sunspec": {
+       "device_name": "SunSpec",
+       "components": {
+        "bat": {
+         "component_name": "SunSpec Speicher"
+        },
+        "counter": {
+         "component_name": "SunSpec Zähler"
+        },
+        "inverter": {
+         "component_name": "SunSpec Wechselrichter"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "openWB/system/configurable/chargepoints": [
+  {
+   "value": "internal_openwb",
+   "text": "Interne openWB"
+  },
+  {
+   "value": "external_openwb",
+   "text": "Secondary openWB"
+  },
+  {
+   "value": "mqtt",
+   "text": "MQTT-Ladepunkt"
+  },
+  {
+   "value": "openwb_pro",
+   "text": "openWB Pro (nicht Pro+)"
+  },
+  {
+   "value": "smartwb",
+   "text": "smartWB / EVSE-Wifi (>= v1.x.x/v2.x.x)"
+  }
+ ],
+ "openWB/system/configurable/chargepoints_internal": [
+  {
+   "value": "internal_openwb",
+   "text": "Interne openWB"
+  }
+ ],
+ "openWB/system/configurable/io_devices": [
+  {
+   "value": "dac",
+   "text": "Digital-Analog-Wandler (DAC)",
+   "defaults": {
+    "name": "Digital-Analog-Wandler (DAC)",
+    "type": "dac",
+    "id": 0,
+    "configuration": {
+     "host": null,
+     "port": 502,
+     "modbus_id": 1,
+     "model": "N4Dac02",
+     "full_signal_range": {
+      "AO1": false
+     }
+    },
+    "input": {
+     "analog": {},
+     "digital": {}
+    },
+    "output": {
+     "analog": {
+      "AO1": 0
+     },
+     "digital": {}
+    }
+   }
+  },
+  {
+   "value": "king_pigeon_mxxt",
+   "text": "King Pigeon MxxT",
+   "defaults": {
+    "name": "King Pigeon MxxT",
+    "type": "king_pigeon_mxxt",
+    "id": 0,
+    "configuration": {
+     "host": null,
+     "port": 502,
+     "modbus_id": 1,
+     "model": "M120T",
+     "full_signal_range": {
+      "AO1": false,
+      "AO2": false
+     }
+    },
+    "input": {
+     "analog": {},
+     "digital": {}
+    },
+    "output": {
+     "analog": {
+      "AO1": 0,
+      "AO2": 0
+     },
+     "digital": {
+      "DO1": false,
+      "DO2": false,
+      "DO3": false,
+      "DO4": false
+     }
+    }
+   }
+  },
+  {
+   "value": "add_on",
+   "text": "Kontakte der AddOn-Platine",
+   "defaults": {
+    "name": "Kontakte der AddOn-Platine",
+    "type": "add_on",
+    "id": 0,
+    "configuration": {
+     "host": null
+    },
+    "input": {
+     "analog": {},
+     "digital": {
+      "RSE1": false,
+      "RSE2": false,
+      "nurPV": false,
+      "SofortLa": false,
+      "Stop": false,
+      "MinPV": false,
+      "Standby": false
+     }
+    },
+    "output": {
+     "analog": {},
+     "digital": {
+      "LED1": false,
+      "LED2": false,
+      "LED3": false
+     }
+    }
+   }
+  },
+  {
+   "value": "dimm_kit",
+   "text": "openWB Dimm- & Control-Kit",
+   "defaults": {
+    "name": "openWB Dimm- & Control-Kit",
+    "type": "dimm_kit",
+    "id": 0,
+    "configuration": {
+     "host": null,
+     "port": 8899,
+     "modbus_id": 1
+    },
+    "input": {
+     "analog": {
+      "AI1": null,
+      "AI2": null,
+      "AI3": null,
+      "AI4": null,
+      "AI5": null,
+      "AI6": null,
+      "AI7": null,
+      "AI8": null
+     },
+     "digital": {
+      "DI1": false,
+      "DI2": false,
+      "DI3": false,
+      "DI4": false,
+      "DI5": false,
+      "DI6": false,
+      "DI7": false,
+      "DI8": false
+     }
+    },
+    "output": {
+     "analog": {},
+     "digital": {
+      "DO1": false,
+      "DO2": false,
+      "DO3": false,
+      "DO4": false,
+      "DO5": false,
+      "DO6": false,
+      "DO7": false,
+      "DO8": false
+     }
+    }
+   }
+  },
+  {
+   "value": "load_manager",
+   "text": "openWB Lastmanager",
+   "defaults": {
+    "name": "openWB Lastmanager",
+    "type": "load_manager",
+    "id": 0,
+    "configuration": {},
+    "input": {
+     "analog": {
+      "MAX_POWER": null,
+      "MAX_CURRENT": null,
+      "TIMESTAMP": null
+     }
+    },
+    "output": {
+     "analog": {}
+    }
+   }
+  },
+  {
+   "value": "eebus",
+   "text": "Steuerbox mit EEBus-Schnittstelle",
+   "defaults": {
+    "name": "Steuerbox mit EEBus-Schnittstelle",
+    "type": "eebus",
+    "id": 0,
+    "configuration": {
+     "cert_info": {
+      "client_ski": "",
+      "not_before": "",
+      "not_after": "",
+      "issuer": "",
+      "subject": ""
+     },
+     "remote_ski": "",
+     "port": 4712
+    },
+    "input": {
+     "analog": {
+      "LPC_END_TIME": null,
+      "LPC_VALUE": null,
+      "LPC_MSG_COUNTER": null,
+      "LPP_END_TIME": null,
+      "LPP_VALUE": null,
+      "LPP_MSG_COUNTER": null
+     },
+     "digital": {
+      "LPC_ACTIVE": false,
+      "LPP_ACTIVE": false
+     }
+    },
+    "output": {
+     "analog": {},
+     "digital": {}
+    }
+   }
+  }
+ ],
+ "openWB/system/configurable/io_actions": {
+  "controllable_consumers": {
+   "group_name": "Steuerbare Verbrauchseinrichtungen (§14a)",
+   "actions": [
+    {
+     "value": "load_manager",
+     "text": "Begrenzung per Lastmanager",
+     "defaults": {
+      "name": "Begrenzung per Lastmanager",
+      "id": 0,
+      "configuration": {
+       "io_device": null,
+       "input_pattern": [
+        {
+         "value": true,
+         "matrix": {}
+        },
+        {
+         "value": false,
+         "matrix": {}
+        }
+       ],
+       "max_import_power": 0,
+       "max_power_on_failure": 0,
+       "max_current_on_failure": 0
+      },
+      "type": "load_manager",
+      "group": "controllable_consumers"
+     }
+    },
+    {
+     "value": "dimming_direct_control",
+     "text": "Dimmen per Direktsteuerung",
+     "defaults": {
+      "name": "Dimmen per Direktsteuerung",
+      "type": "dimming_direct_control",
+      "id": 0,
+      "configuration": {
+       "io_device": null,
+       "input_pattern": [
+        {
+         "value": true,
+         "matrix": {}
+        },
+        {
+         "value": false,
+         "matrix": {}
+        }
+       ],
+       "devices": []
+      },
+      "group": "controllable_consumers"
+     }
+    },
+    {
+     "value": "dimming",
+     "text": "Dimmen per EMS",
+     "defaults": {
+      "name": "Dimmen per EMS",
+      "id": 0,
+      "configuration": {
+       "io_device": null,
+       "input_pattern": [
+        {
+         "value": true,
+         "matrix": {}
+        },
+        {
+         "value": false,
+         "matrix": {}
+        }
+       ],
+       "devices": [],
+       "max_import_power": 0,
+       "fixed_import_power": 0
+      },
+      "type": "dimming",
+      "group": "controllable_consumers"
+     }
+    },
+    {
+     "value": "ripple_control_receiver",
+     "text": "RSE-Kontakt",
+     "defaults": {
+      "name": "RSE-Kontakt",
+      "id": 0,
+      "configuration": {
+       "io_device": null,
+       "input_pattern": [],
+       "devices": []
+      },
+      "type": "ripple_control_receiver",
+      "group": "controllable_consumers"
+     }
+    }
+   ]
+  },
+  "generator_systems": {
+   "group_name": "Erzeugungsanlagen (§9)",
+   "actions": [
+    {
+     "value": "stepwise_control",
+     "text": "Stufenweise Steuerung von EZA",
+     "defaults": {
+      "name": "Stufenweise Steuerung von EZA",
+      "type": "stepwise_control",
+      "id": 0,
+      "configuration": {
+       "io_device": null,
+       "input_pattern": [
+        {
+         "value": 1.0,
+         "matrix": {}
+        },
+        {
+         "value": 0.6,
+         "matrix": {}
+        },
+        {
+         "value": 0.3,
+         "matrix": {}
+        },
+        {
+         "value": 0.0,
+         "matrix": {}
+        }
+       ],
+       "devices": [],
+       "passthrough_enabled": false,
+       "io_output_device": null,
+       "output_pattern": [
+        {
+         "value": 1.0,
+         "matrix": {}
+        },
+        {
+         "value": 0.6,
+         "matrix": {}
+        },
+        {
+         "value": 0.3,
+         "matrix": {}
+        },
+        {
+         "value": 0.0,
+         "matrix": {}
+        }
+       ]
+      },
+      "group": "generator_systems"
+     }
+    }
+   ]
+  }
+ },
+ "openWB/system/configurable/monitoring": [
+  {
+   "value": null,
+   "text": "- kein Monitoring -",
+   "defaults": {
+    "type": null,
+    "configuration": {}
+   }
+  },
+  {
+   "value": "zabbix",
+   "text": "openWB (Zabbix)",
+   "defaults": {
+    "name": "openWB (Zabbix)",
+    "type": "zabbix",
+    "official": true,
+    "configuration": {
+     "destination_host": null,
+     "hostname": null,
+     "psk_identifier": null,
+     "psk_key": null
+    }
+   }
+  }
+ ],
+ "openWB/system/configurable/consumers": {
+  "vendors": {
+   "group_name": "andere Hersteller",
+   "vendors": {
+    "weishaupt": {
+     "vendor_name": "Weishaupt",
+     "consumers": {
+      "weishaupt_wwp": {
+       "consumer_name": "Weishaupt Wärmepumpe (AEROBLOCK/BIBLOCK/SPLITBLOCK/GEOBLOCK)",
+       "defaults": {
+        "name": "Weishaupt Wärmepumpe (AEROBLOCK/BIBLOCK/SPLITBLOCK/GEOBLOCK)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "weishaupt_wwp",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "weishaupt",
+        "usage": [
+         "suspendable_tunable"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "idm": {
+     "vendor_name": "IDM",
+     "consumers": {
+      "idm": {
+       "consumer_name": "Wärmepumpe der Firma IDM mit Navigatorregelung 1.7/2.0",
+       "defaults": {
+        "name": "Wärmepumpe der Firma IDM mit Navigatorregelung 1.7/2.0",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "idm",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1,
+         "version": 1
+        },
+        "vendor": "idm",
+        "usage": [
+         "suspendable_tunable",
+         "self_controlled",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "kermi": {
+     "vendor_name": "Kermi",
+     "consumers": {
+      "kermi": {
+       "consumer_name": "Kermi Wärmepumpe (x-center/x-change)",
+       "defaults": {
+        "name": "Kermi Wärmepumpe (x-center/x-change)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "kermi",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 40
+        },
+        "vendor": "kermi",
+        "usage": [
+         "suspendable_tunable",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "avm": {
+     "vendor_name": "AVM Fritz!Box",
+     "consumers": {
+      "avm": {
+       "consumer_name": "AVM Fritz!Box",
+       "defaults": {
+        "name": "AVM Fritz!Box",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "avm",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "username": null,
+         "password": null,
+         "session_id": null,
+         "session_mtime": null,
+         "name": null
+        },
+        "vendor": "avm",
+        "usage": [
+         "suspendable_onoff",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "tasmota": {
+     "vendor_name": "Tasmota",
+     "consumers": {
+      "tasmota": {
+       "consumer_name": "Tasmota",
+       "defaults": {
+        "name": "Tasmota",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "tasmota",
+        "id": 0,
+        "configuration": {
+         "ip_address": null
+        },
+        "vendor": "tasmota",
+        "usage": [
+         "continuous",
+         "suspendable_onoff",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "viessmann": {
+     "vendor_name": "Viessmann",
+     "consumers": {
+      "viessmann_heat_pump": {
+       "consumer_name": "Viessmann Wärmepumpe",
+       "defaults": {
+        "name": "Viessmann Wärmepumpe",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "viessmann_heat_pump",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "viessmann",
+        "usage": [
+         "suspendable_onoff"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "heishamon": {
+     "vendor_name": "HeishaMon",
+     "consumers": {
+      "heishamon": {
+       "consumer_name": "Panasonic Wärmepumpe über HeishaMon",
+       "defaults": {
+        "name": "Panasonic Wärmepumpe über HeishaMon",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "heishamon",
+        "id": 0,
+        "configuration": {
+         "ip_address": null
+        },
+        "vendor": "heishamon",
+        "usage": [
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "solarfocus": {
+     "vendor_name": "Solarfocus",
+     "consumers": {
+      "vampair": {
+       "consumer_name": "Vampair Wärmepumpe",
+       "defaults": {
+        "name": "Vampair Wärmepumpe",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "vampair",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "solarfocus",
+        "usage": [
+         "self_controlled",
+         "suspendable_tunable",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "mtec": {
+     "vendor_name": "M-TEC",
+     "consumers": {
+      "mtec": {
+       "consumer_name": "M-TEC Wärmepumpe",
+       "defaults": {
+        "name": "M-TEC Wärmepumpe",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "mtec",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "mtec",
+        "usage": [
+         "suspendable_tunable",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "askoma": {
+     "vendor_name": "ASKOMA",
+     "consumers": {
+      "askoheat": {
+       "consumer_name": "Askoheat+",
+       "defaults": {
+        "name": "Askoheat+",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "askoheat",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "askoma",
+        "usage": [
+         "suspendable_tunable",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "stiebel": {
+     "vendor_name": "Stiebel",
+     "consumers": {
+      "stiebel": {
+       "consumer_name": "Stiebel",
+       "defaults": {
+        "name": "Stiebel",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "stiebel",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "stiebel",
+        "usage": [
+         "suspendable_onoff"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "my_pv": {
+     "vendor_name": "my-PV",
+     "consumers": {
+      "acthor": {
+       "consumer_name": "my-PV Acthor oder Elwa2 Heizstab",
+       "defaults": {
+        "name": "my-PV Acthor oder Elwa2 Heizstab",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "acthor",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1,
+         "model": "9s45",
+         "max_power": 1000
+        },
+        "vendor": "my_pv",
+        "usage": [
+         "suspendable_tunable",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      },
+      "elwa_e": {
+       "consumer_name": "my-PV Elwa-E Heizstab",
+       "defaults": {
+        "name": "my-PV Elwa-E Heizstab",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "elwa_e",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "my_pv",
+        "usage": [
+         "suspendable_tunable",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "esphome": {
+     "vendor_name": "ESPHome",
+     "consumers": {
+      "esphome": {
+       "consumer_name": "ESPHome",
+       "defaults": {
+        "name": "ESPHome",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "esphome",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "power_sensor_name": null,
+         "switch_name": null
+        },
+        "vendor": "esphome",
+        "usage": [
+         "continuous",
+         "suspendable_onoff",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "ratiotherm": {
+     "vendor_name": "Ratiotherm",
+     "consumers": {
+      "ratiotherm": {
+       "consumer_name": "Ratiotherm Wärmepumpe",
+       "defaults": {
+        "name": "Ratiotherm Wärmepumpe",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "ratiotherm",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "ratiotherm",
+        "usage": [
+         "suspendable_tunable"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "mystrom": {
+     "vendor_name": "MyStrom",
+     "consumers": {
+      "mystrom": {
+       "consumer_name": "MyStrom",
+       "defaults": {
+        "name": "MyStrom",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "mystrom",
+        "id": 0,
+        "configuration": {
+         "ip_address": null
+        },
+        "vendor": "mystrom",
+        "usage": [
+         "suspendable_onoff",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "mitsubishi": {
+     "vendor_name": "Mitsubishi Electric",
+     "consumers": {
+      "mitsubishi_modbus": {
+       "consumer_name": "Mitsubishi Electric Klimaanlage (Intesis Modbus-Interface)",
+       "defaults": {
+        "name": "Mitsubishi Electric Klimaanlage (Intesis Modbus-Interface)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "mitsubishi_modbus",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "mitsubishi",
+        "usage": [
+         "suspendable_onoff"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "shelly": {
+     "vendor_name": "Shelly",
+     "consumers": {
+      "shelly_pm": {
+       "consumer_name": "Shelly PM (Messen & Schalten)",
+       "defaults": {
+        "name": "Shelly PM (Messen & Schalten)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "shelly_pm",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "factor": -1,
+         "channel": 0,
+         "username": null,
+         "password": null
+        },
+        "vendor": "shelly",
+        "usage": [
+         "meter_only",
+         "suspendable_onoff"
+        ],
+        "color": "#9C65FF"
+       }
+      },
+      "shelly_relais": {
+       "consumer_name": "Shelly Relais (Schalten)",
+       "defaults": {
+        "name": "Shelly Relais (Schalten)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "shelly_relais",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "channel": 0,
+         "username": null,
+         "password": null
+        },
+        "vendor": "shelly",
+        "usage": [
+         "suspendable_onoff"
+        ],
+        "color": "#9C65FF"
+       }
+      },
+      "shelly_em": {
+       "consumer_name": "Shelly EM (Messen)",
+       "defaults": {
+        "name": "Shelly EM (Messen)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "shelly_em",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "factor": -1,
+         "username": null,
+         "password": null
+        },
+        "vendor": "shelly",
+        "usage": [
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "lg_therma": {
+     "vendor_name": "LG",
+     "consumers": {
+      "lg_therma": {
+       "consumer_name": "LG Therma V Wärmepumpe",
+       "defaults": {
+        "name": "LG Therma V Wärmepumpe",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "lg_therma",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 33
+        },
+        "vendor": "lg_therma",
+        "usage": [
+         "suspendable_onoff",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "gree": {
+     "vendor_name": "Gree",
+     "consumers": {
+      "gree": {
+       "consumer_name": "Gree Klimaanlage",
+       "defaults": {
+        "name": "Gree Klimaanlage",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "gree",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 7000
+        },
+        "vendor": "gree",
+        "usage": [
+         "suspendable_onoff"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "nibe": {
+     "vendor_name": "Nibe",
+     "consumers": {
+      "nibe_s_series": {
+       "consumer_name": "Nibe S-Series Wärmepumpe",
+       "defaults": {
+        "name": "Nibe S-Series Wärmepumpe",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "nibe_s_series",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "modbus_id": 1
+        },
+        "vendor": "nibe",
+        "usage": [
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "ego": {
+     "vendor_name": "E.G.O.",
+     "consumers": {
+      "ego": {
+       "consumer_name": "E.G.O. Smart Heater",
+       "defaults": {
+        "name": "E.G.O. Smart Heater",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "ego",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 247
+        },
+        "vendor": "ego",
+        "usage": [
+         "suspendable_tunable",
+         "self_controlled",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "ovum": {
+     "vendor_name": "Ovum",
+     "consumers": {
+      "ovum": {
+       "consumer_name": "OVUM Wärmepumpe (CubeSpeicher/MPlus)",
+       "defaults": {
+        "name": "OVUM Wärmepumpe (CubeSpeicher/MPlus)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "ovum",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "ovum",
+        "usage": [
+         "suspendable_tunable",
+         "self_controlled",
+         "suspendable_onoff",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "daikin": {
+     "vendor_name": "Daikin",
+     "consumers": {
+      "daikin_homehub_air2air": {
+       "consumer_name": "Daikin Air2Air (HomeHub EKRHH)",
+       "defaults": {
+        "name": "Daikin Air2Air (HomeHub EKRHH)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "daikin_homehub_air2air",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1,
+         "switch_on_state": 2,
+         "switch_off_state": 0
+        },
+        "vendor": "daikin",
+        "usage": [
+         "suspendable_onoff",
+         "suspendable_tunable"
+        ],
+        "color": "#9C65FF"
+       }
+      },
+      "daikin_homehub_altherma": {
+       "consumer_name": "Daikin Altherma (HomeHub)",
+       "defaults": {
+        "name": "Daikin Altherma (HomeHub)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "daikin_homehub_altherma",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "daikin",
+        "usage": [
+         "suspendable_onoff",
+         "suspendable_tunable",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "solvis": {
+     "vendor_name": "Solvis",
+     "consumers": {
+      "solvis": {
+       "consumer_name": "Solvis Wärmepumpe",
+       "defaults": {
+        "name": "Solvis Wärmepumpe",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "solvis",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "solvis",
+        "usage": [
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "luxtronik": {
+     "vendor_name": "Luxtronik",
+     "consumers": {
+      "luxtronik": {
+       "consumer_name": "Luxtronik 2.1 Wärmepumpe (Alpha Innotec/Buderus Logamatic HMC/Novelan/Roth/Wolf u.a.)",
+       "defaults": {
+        "name": "Luxtronik 2.1 Wärmepumpe (Alpha Innotec/Buderus Logamatic HMC/Novelan/Roth/Wolf u.a.)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "luxtronik",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1,
+         "boost_offset": 5.0
+        },
+        "vendor": "luxtronik",
+        "usage": [
+         "suspendable_onoff",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "xtherma": {
+     "vendor_name": "Xtherma",
+     "consumers": {
+      "xtherma": {
+       "consumer_name": "Xtherma Wärmepumpe",
+       "defaults": {
+        "name": "Xtherma Wärmepumpe",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "xtherma",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "xtherma",
+        "usage": [
+         "suspendable_tunable",
+         "suspendable_onoff",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "bosch": {
+     "vendor_name": "Bosch",
+     "consumers": {
+      "bosch_k40rf": {
+       "consumer_name": "Wärmepumpe (K 40 RF Gateway - Bosch/Buderus/IVT/Vulcano/Worcester)",
+       "defaults": {
+        "name": "Wärmepumpe (K 40 RF Gateway - Bosch/Buderus/IVT/Vulcano/Worcester)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "bosch_k40rf",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 9443,
+         "token": null
+        },
+        "vendor": "bosch",
+        "usage": [
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "ems_esp": {
+     "vendor_name": "EMS-ESP",
+     "consumers": {
+      "ems_esp": {
+       "consumer_name": "EMS-ESP Wärmepumpe (Bosch/Buderus/Junkers)",
+       "defaults": {
+        "name": "EMS-ESP Wärmepumpe (Bosch/Buderus/Junkers)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "ems_esp",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "token": null
+        },
+        "vendor": "ems_esp",
+        "usage": [
+         "suspendable_onoff",
+         "suspendable_tunable",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    },
+    "lambda_": {
+     "vendor_name": "Lambda",
+     "consumers": {
+      "lambda_": {
+       "consumer_name": "Lambda Wärmepumpe",
+       "defaults": {
+        "name": "Lambda Wärmepumpe",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "lambda_",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1
+        },
+        "vendor": "lambda_",
+        "usage": [
+         "suspendable_tunable",
+         "self_controlled",
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    }
+   }
+  },
+  "openwb": {
+   "group_name": "openWB",
+   "vendors": {
+    "openwb": {
+     "vendor_name": "openWB",
+     "consumers": {
+      "wallbox_socket": {
+       "consumer_name": "Wallbox-Steckdose",
+       "defaults": {
+        "name": "Wallbox-Steckdose",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "wallbox_socket",
+        "id": 0,
+        "configuration": {
+         "chargepoint_id": null
+        },
+        "vendor": "openwb",
+        "usage": [
+         "suspendable_onoff",
+         "continuous"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    }
+   }
+  },
+  "generic": {
+   "group_name": "herstellerunabhängig",
+   "vendors": {
+    "generic": {
+     "vendor_name": "Universell",
+     "consumers": {
+      "json": {
+       "consumer_name": "JSON-Verbraucher",
+       "defaults": {
+        "name": "JSON-Verbraucher",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "json",
+        "id": 0,
+        "configuration": {
+         "url": null,
+         "jq_currents": [
+          null,
+          null,
+          null
+         ],
+         "jq_power": null,
+         "jq_temperatures": null,
+         "jq_imported": null,
+         "jq_exported": null,
+         "jq_switch_on": null,
+         "jq_switch_off": null,
+         "jq_set_power_limit": null
+        },
+        "vendor": "generic",
+        "usage": [
+         "meter_only",
+         "continuous",
+         "suspendable_onoff",
+         "suspendable_tunable"
+        ],
+        "color": "#9C65FF"
+       }
+      },
+      "mqtt": {
+       "consumer_name": "MQTT-Verbraucher",
+       "defaults": {
+        "name": "MQTT-Verbraucher",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "mqtt",
+        "id": 0,
+        "configuration": {},
+        "vendor": "generic",
+        "usage": [
+         "meter_only",
+         "continuous",
+         "self_controlled",
+         "suspendable_onoff",
+         "suspendable_tunable"
+        ],
+        "color": "#9C65FF"
+       }
+      },
+      "http": {
+       "consumer_name": "HTTP-Verbraucher",
+       "defaults": {
+        "name": "HTTP-Verbraucher",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "http",
+        "id": 0,
+        "configuration": {
+         "url": null,
+         "current_l1_path": null,
+         "current_l2_path": null,
+         "current_l3_path": null,
+         "power_path": null,
+         "temperatures_path": null,
+         "imported_path": null,
+         "exported_path": null,
+         "switch_on_path": null,
+         "switch_off_path": null,
+         "set_power_limit_path": null
+        },
+        "vendor": "generic",
+        "usage": [
+         "meter_only",
+         "continuous",
+         "suspendable_onoff",
+         "suspendable_tunable"
+        ],
+        "color": "#9C65FF"
+       }
+      },
+      "dac": {
+       "consumer_name": "Digital-Analog-Wandler (DAC)",
+       "defaults": {
+        "name": "Digital-Analog-Wandler (DAC)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "dac",
+        "id": 0,
+        "configuration": {
+         "ip_address": null,
+         "port": 502,
+         "modbus_id": 1,
+         "model": "N4Dac02",
+         "full_signal_range": false
+        },
+        "vendor": "generic",
+        "usage": [
+         "suspendable_tunable"
+        ],
+        "color": "#9C65FF"
+       }
+      },
+      "extra_meter_only": {
+       "consumer_name": "Rein passive Messung",
+       "defaults": {
+        "name": "Rein passive Messung",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "extra_meter_only",
+        "id": 0,
+        "configuration": {},
+        "vendor": "generic",
+        "usage": [
+         "meter_only"
+        ],
+        "color": "#9C65FF"
+       }
+      },
+      "io_output": {
+       "consumer_name": "Ausgänge (I/O-Gerät)",
+       "defaults": {
+        "name": "Ausgänge (I/O-Gerät)",
+        "info": {
+         "manufacturer": null,
+         "model": null
+        },
+        "type": "io_output",
+        "id": 0,
+        "configuration": {
+         "io_device": null,
+         "output_type": null,
+         "output": null,
+         "invert": false
+        },
+        "vendor": "generic",
+        "usage": [
+         "suspendable_tunable",
+         "suspendable_onoff",
+         "continuous"
+        ],
+        "color": "#9C65FF"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "openWB/system/device/0/config": {
+  "name": "Wechselrichter Dach",
+  "type": "fronius_http_api",
+  "vendor": "fronius",
+  "id": 0,
+  "configuration": {
+   "ip_address": "192.168.1.21"
+  }
+ },
+ "openWB/system/device/0/component/1/config": {
+  "name": "Netzanschluss",
+  "info": {
+   "manufacturer": null,
+   "model": null
+  },
+  "type": "counter",
+  "id": 1,
+  "configuration": {
+   "meter_id": 0,
+   "variant": 0
+  },
+  "color": "#dc3545"
+ },
+ "openWB/counter/1/get/powers": [
+  -555,
+  -668,
+  -617
+ ],
+ "openWB/counter/1/get/currents": [
+  -2.4,
+  -2.9,
+  -2.7
+ ],
+ "openWB/counter/1/get/voltages": [
+  231.2,
+  230.4,
+  232.0
+ ],
+ "openWB/counter/1/get/power_factors": [
+  0.98,
+  0.97,
+  0.98
+ ],
+ "openWB/counter/1/get/frequency": 50.01,
+ "openWB/counter/1/get/daily_exported": 18650,
+ "openWB/counter/1/get/daily_imported": 2140,
+ "openWB/counter/1/get/imported": 4218300,
+ "openWB/counter/1/get/exported": 9127400,
+ "openWB/counter/1/get/fault_state": 0,
+ "openWB/counter/1/get/fault_str": "Kein Fehler.",
+ "openWB/counter/1/get/power": -1840,
+ "openWB/counter/1/get/local_power": 0,
+ "openWB/counter/1/get/serial_number": null,
+ "openWB/counter/1/config/max_power_errorcase": 7000,
+ "openWB/counter/1/config/max_currents": [
+  35,
+  35,
+  35
+ ],
+ "openWB/counter/1/config/max_total_power": 24000,
+ "openWB/counter/1/config/is_home_consumption_counter": "auto_home_consumption",
+ "openWB/system/device/0/component/2/config": {
+  "name": "PV Süddach",
+  "info": {
+   "manufacturer": null,
+   "model": null
+  },
+  "type": "inverter",
+  "id": 2,
+  "configuration": {
+   "secondary_id": null,
+   "inverter_reports_pv_power": true
+  },
+  "color": "#28a745"
+ },
+ "openWB/pv/2/get/currents": [
+  -10.7,
+  -10.8,
+  -10.7
+ ],
+ "openWB/pv/2/get/daily_exported": 38200,
+ "openWB/pv/2/get/monthly_exported": 214000,
+ "openWB/pv/2/get/yearly_exported": 7940000,
+ "openWB/pv/2/get/exported": 21874000,
+ "openWB/pv/2/get/fault_state": 0,
+ "openWB/pv/2/get/fault_str": "Kein Fehler.",
+ "openWB/pv/2/get/power": -7420,
+ "openWB/pv/2/config/max_ac_out": 0,
+ "openWB/system/device/0/component/3/config": {
+  "name": "Hausspeicher",
+  "info": {
+   "manufacturer": null,
+   "model": null
+  },
+  "type": "bat",
+  "id": 3,
+  "configuration": {
+   "meter_id": 0,
+   "username": null,
+   "password": null
+  },
+  "color": "#ffc107"
+ },
+ "openWB/bat/3/get/currents": [
+  2.2,
+  2.2,
+  2.1
+ ],
+ "openWB/bat/3/get/soc": 62,
+ "openWB/bat/3/get/daily_exported": 3900,
+ "openWB/bat/3/get/daily_imported": 6200,
+ "openWB/bat/3/get/imported": 3120000,
+ "openWB/bat/3/get/exported": 2870000,
+ "openWB/bat/3/get/fault_state": 0,
+ "openWB/bat/3/get/fault_str": "Kein Fehler.",
+ "openWB/bat/3/get/power": 1500,
+ "openWB/bat/3/get/power_limit_controllable": true,
+ "openWB/bat/3/get/max_charge_power": 5000,
+ "openWB/bat/3/get/max_discharge_power": -5000,
+ "openWB/bat/3/get/state_str": "Keine Steuerung",
+ "openWB/system/device/1/config": {
+  "name": "Zähler Werkstatt",
+  "type": "shelly",
+  "vendor": "shelly",
+  "id": 1,
+  "configuration": {
+   "ip_address": "192.168.1.34",
+   "factor": -1,
+   "phase": 1
+  }
+ },
+ "openWB/system/device/1/component/4/config": {
+  "name": "Werkstatt",
+  "info": {
+   "manufacturer": null,
+   "model": null
+  },
+  "type": "counter",
+  "id": 4,
+  "configuration": {},
+  "color": "#dc3545"
+ },
+ "openWB/counter/4/get/powers": [
+  320,
+  0,
+  0
+ ],
+ "openWB/counter/4/get/currents": [
+  1.4,
+  0,
+  0
+ ],
+ "openWB/counter/4/get/voltages": [
+  230.8,
+  0,
+  0
+ ],
+ "openWB/counter/4/get/power_factors": [
+  0.95,
+  0,
+  0
+ ],
+ "openWB/counter/4/get/frequency": 50.0,
+ "openWB/counter/4/get/daily_exported": 0,
+ "openWB/counter/4/get/daily_imported": 1310,
+ "openWB/counter/4/get/imported": 812400,
+ "openWB/counter/4/get/exported": 0,
+ "openWB/counter/4/get/fault_state": 0,
+ "openWB/counter/4/get/fault_str": "Kein Fehler.",
+ "openWB/counter/4/get/power": 320,
+ "openWB/counter/4/get/local_power": 0,
+ "openWB/counter/4/get/serial_number": null,
+ "openWB/counter/4/config/max_power_errorcase": 7000,
+ "openWB/counter/4/config/max_currents": [
+  35,
+  35,
+  35
+ ],
+ "openWB/counter/4/config/max_total_power": 24000,
+ "openWB/counter/4/config/is_home_consumption_counter": "auto_home_consumption",
+ "openWB/chargepoint/5/config": {
+  "name": "Garage",
+  "type": "internal_openwb",
+  "ev": 0,
+  "color": "#007bff",
+  "template": 0,
+  "connected_phases": 3,
+  "phase_1": 1,
+  "auto_phase_switch_hw": false,
+  "control_pilot_interruption_hw": false,
+  "id": 5,
+  "configuration": {
+   "mode": "series",
+   "ip_address": "localhost",
+   "duo_num": 0
+  },
+  "charging_type": "AC",
+  "visibility": true
+ },
+ "openWB/chargepoint/5/get/charge_state": true,
+ "openWB/chargepoint/5/get/charging_current": 0,
+ "openWB/chargepoint/5/get/charging_power": 0,
+ "openWB/chargepoint/5/get/charging_voltage": 0,
+ "openWB/chargepoint/5/get/connected_vehicle/config": {
+  "average_consumption": 17,
+  "bidi": false,
+  "charge_template": 0,
+  "chargemode": "stop",
+  "charging_type": "AC",
+  "current_plan": 0,
+  "dc_max_current": 435,
+  "ev_template": 0,
+  "time_charging_in_use": false
+ },
+ "openWB/chargepoint/5/get/connected_vehicle/info": {
+  "id": 0,
+  "name": "Ladepunkt"
+ },
+ "openWB/chargepoint/5/get/connected_vehicle/soc": {
+  "fault_str": "Kein Fehler.",
+  "fault_state": 0,
+  "range_charged": 0,
+  "range_unit": "km",
+  "range": 0,
+  "soc": 0,
+  "timestamp": null
+ },
+ "openWB/chargepoint/5/get/connected_vehicle": {
+  "config": {
+   "average_consumption": 17,
+   "bidi": false,
+   "charge_template": 0,
+   "chargemode": "stop",
+   "charging_type": "AC",
+   "current_plan": 0,
+   "dc_max_current": 435,
+   "ev_template": 0,
+   "time_charging_in_use": false
+  },
+  "info": {
+   "id": 0,
+   "name": "Ladepunkt"
+  },
+  "soc": {
+   "fault_str": "Kein Fehler.",
+   "fault_state": 0,
+   "range_charged": 0,
+   "range_unit": "km",
+   "range": 0,
+   "soc": 0,
+   "timestamp": null
+  }
+ },
+ "openWB/chargepoint/5/get/current_branch": null,
+ "openWB/chargepoint/5/get/current_commit": null,
+ "openWB/chargepoint/5/get/currents": [
+  6.1,
+  6.0,
+  6.1
+ ],
+ "openWB/chargepoint/5/get/daily_imported": 9400,
+ "openWB/chargepoint/5/get/daily_exported": 0,
+ "openWB/chargepoint/5/get/error_code": null,
+ "openWB/chargepoint/5/get/error_timestamp": null,
+ "openWB/chargepoint/5/get/evse_current": 6.1,
+ "openWB/chargepoint/5/get/evse_signaling": null,
+ "openWB/chargepoint/5/get/exported": 0,
+ "openWB/chargepoint/5/get/fault_str": "Kein Fehler.",
+ "openWB/chargepoint/5/get/fault_state": 0,
+ "openWB/chargepoint/5/get/imported": 5240000,
+ "openWB/chargepoint/5/get/max_charge_power": null,
+ "openWB/chargepoint/5/get/max_discharge_power": null,
+ "openWB/chargepoint/5/get/max_evse_current": 32,
+ "openWB/chargepoint/5/get/ocpp/connected": false,
+ "openWB/chargepoint/5/get/ocpp/backend_message": null,
+ "openWB/chargepoint/5/get/ocpp/remote_start": false,
+ "openWB/chargepoint/5/get/ocpp/last_connection_settings": null,
+ "openWB/chargepoint/5/get/ocpp/availability": [
+  true,
+  true
+ ],
+ "openWB/chargepoint/5/get/ocpp/transaction_id": null,
+ "openWB/chargepoint/5/get/ocpp/previous_chargebox_id": null,
+ "openWB/chargepoint/5/get/ocpp/tag_accepted": false,
+ "openWB/chargepoint/5/get/ocpp/remote_stop": false,
+ "openWB/chargepoint/5/get/ocpp/unlock_stop": false,
+ "openWB/chargepoint/5/get/ocpp/transaction_id_tag": null,
+ "openWB/chargepoint/5/get/ocpp/pending_transactions": [],
+ "openWB/chargepoint/5/get/ocpp/pending_availability": [
+  false,
+  false
+ ],
+ "openWB/chargepoint/5/get/ocpp/reset": false,
+ "openWB/chargepoint/5/get/ocpp/authorization_flow_status": null,
+ "openWB/chargepoint/5/get/ocpp/rfid_stop": false,
+ "openWB/chargepoint/5/get/ocpp/config": {
+  "HeartbeatInterval": {
+   "value": 10,
+   "readonly": false,
+   "type": "int"
+  },
+  "MeterValueSampleInterval": {
+   "value": 20,
+   "readonly": false,
+   "type": "int"
+  },
+  "NumberOfConnectors": {
+   "value": 1,
+   "readonly": true,
+   "type": "int"
+  },
+  "SupportedFeatureProfiles": {
+   "value": "Core,RemoteTrigger",
+   "readonly": true,
+   "type": "str"
+  },
+  "AuthorizeRemoteTxRequests": {
+   "value": true,
+   "readonly": true,
+   "type": "bool"
+  },
+  "MeterValuesSampledData": {
+   "value": "Energy.Active.Import.Register",
+   "readonly": true,
+   "type": "str"
+  },
+  "TransactionMessageAttempts": {
+   "value": 3,
+   "readonly": false,
+   "type": "int"
+  },
+  "TransactionMessageRetryInterval": {
+   "value": 60,
+   "readonly": false,
+   "type": "int"
+  }
+ },
+ "openWB/chargepoint/5/get/ocpp": {
+  "connected": false,
+  "backend_message": null,
+  "remote_start": false,
+  "last_connection_settings": null,
+  "availability": [
+   true,
+   true
+  ],
+  "transaction_id": null,
+  "previous_chargebox_id": null,
+  "tag_accepted": false,
+  "remote_stop": false,
+  "unlock_stop": false,
+  "transaction_id_tag": null,
+  "pending_transactions": [],
+  "pending_availability": [
+   false,
+   false
+  ],
+  "reset": false,
+  "authorization_flow_status": null,
+  "rfid_stop": false,
+  "config": {
+   "HeartbeatInterval": {
+    "value": 10,
+    "readonly": false,
+    "type": "int"
+   },
+   "MeterValueSampleInterval": {
+    "value": 20,
+    "readonly": false,
+    "type": "int"
+   },
+   "NumberOfConnectors": {
+    "value": 1,
+    "readonly": true,
+    "type": "int"
+   },
+   "SupportedFeatureProfiles": {
+    "value": "Core,RemoteTrigger",
+    "readonly": true,
+    "type": "str"
+   },
+   "AuthorizeRemoteTxRequests": {
+    "value": true,
+    "readonly": true,
+    "type": "bool"
+   },
+   "MeterValuesSampledData": {
+    "value": "Energy.Active.Import.Register",
+    "readonly": true,
+    "type": "str"
+   },
+   "TransactionMessageAttempts": {
+    "value": 3,
+    "readonly": false,
+    "type": "int"
+   },
+   "TransactionMessageRetryInterval": {
+    "value": 60,
+    "readonly": false,
+    "type": "int"
+   }
+  }
+ },
+ "openWB/chargepoint/5/get/phases_in_use": 3,
+ "openWB/chargepoint/5/get/plug_state": true,
+ "openWB/chargepoint/5/get/power": 4180,
+ "openWB/chargepoint/5/get/powers": [
+  1410,
+  1380,
+  1390
+ ],
+ "openWB/chargepoint/5/get/rfid_timestamp": null,
+ "openWB/chargepoint/5/get/rfid": null,
+ "openWB/chargepoint/5/get/serial_number": "123456",
+ "openWB/chargepoint/5/get/soc": null,
+ "openWB/chargepoint/5/get/soc_timestamp": null,
+ "openWB/chargepoint/5/get/state_str": "Überschuss-Laden aktiv.",
+ "openWB/chargepoint/5/get/vehicle_id": null,
+ "openWB/chargepoint/5/get/version": null,
+ "openWB/chargepoint/5/get/voltages": [
+  231,
+  230,
+  232
+ ],
+ "openWB/chargepoint/5/get/_soll": 6.1,
+ "openWB/chargepoint/5/get/frequency": 50.0,
+ "openWB/chargepoint/5/set/manual_lock": false,
+ "openWB/chargepoint/5/set/current": 6.1,
+ "openWB/chargepoint/5/set/phases_to_use": 3,
+ "openWB/chargepoint/6/config": {
+  "name": "Stellplatz",
+  "type": "external_openwb",
+  "ev": 0,
+  "color": "#007bff",
+  "template": 0,
+  "connected_phases": 3,
+  "phase_1": 1,
+  "auto_phase_switch_hw": false,
+  "control_pilot_interruption_hw": false,
+  "id": 6,
+  "configuration": {
+   "ip_address": "192.168.1.40",
+   "duo_num": 0
+  },
+  "charging_type": "AC",
+  "visibility": true
+ },
+ "openWB/chargepoint/6/get/charge_state": false,
+ "openWB/chargepoint/6/get/charging_current": 0,
+ "openWB/chargepoint/6/get/charging_power": 0,
+ "openWB/chargepoint/6/get/charging_voltage": 0,
+ "openWB/chargepoint/6/get/connected_vehicle/config": {
+  "average_consumption": 17,
+  "bidi": false,
+  "charge_template": 0,
+  "chargemode": "stop",
+  "charging_type": "AC",
+  "current_plan": 0,
+  "dc_max_current": 435,
+  "ev_template": 0,
+  "time_charging_in_use": false
+ },
+ "openWB/chargepoint/6/get/connected_vehicle/info": {
+  "id": 0,
+  "name": "Ladepunkt"
+ },
+ "openWB/chargepoint/6/get/connected_vehicle/soc": {
+  "fault_str": "Kein Fehler.",
+  "fault_state": 0,
+  "range_charged": 0,
+  "range_unit": "km",
+  "range": 0,
+  "soc": 0,
+  "timestamp": null
+ },
+ "openWB/chargepoint/6/get/connected_vehicle": {
+  "config": {
+   "average_consumption": 17,
+   "bidi": false,
+   "charge_template": 0,
+   "chargemode": "stop",
+   "charging_type": "AC",
+   "current_plan": 0,
+   "dc_max_current": 435,
+   "ev_template": 0,
+   "time_charging_in_use": false
+  },
+  "info": {
+   "id": 0,
+   "name": "Ladepunkt"
+  },
+  "soc": {
+   "fault_str": "Kein Fehler.",
+   "fault_state": 0,
+   "range_charged": 0,
+   "range_unit": "km",
+   "range": 0,
+   "soc": 0,
+   "timestamp": null
+  }
+ },
+ "openWB/chargepoint/6/get/current_branch": null,
+ "openWB/chargepoint/6/get/current_commit": null,
+ "openWB/chargepoint/6/get/currents": [
+  0,
+  0,
+  0
+ ],
+ "openWB/chargepoint/6/get/daily_imported": 0,
+ "openWB/chargepoint/6/get/daily_exported": 0,
+ "openWB/chargepoint/6/get/error_code": null,
+ "openWB/chargepoint/6/get/error_timestamp": null,
+ "openWB/chargepoint/6/get/evse_current": null,
+ "openWB/chargepoint/6/get/evse_signaling": null,
+ "openWB/chargepoint/6/get/exported": 0,
+ "openWB/chargepoint/6/get/fault_str": "Kein Fehler.",
+ "openWB/chargepoint/6/get/fault_state": 0,
+ "openWB/chargepoint/6/get/imported": 1830000,
+ "openWB/chargepoint/6/get/max_charge_power": null,
+ "openWB/chargepoint/6/get/max_discharge_power": null,
+ "openWB/chargepoint/6/get/max_evse_current": 16,
+ "openWB/chargepoint/6/get/ocpp/connected": false,
+ "openWB/chargepoint/6/get/ocpp/backend_message": null,
+ "openWB/chargepoint/6/get/ocpp/remote_start": false,
+ "openWB/chargepoint/6/get/ocpp/last_connection_settings": null,
+ "openWB/chargepoint/6/get/ocpp/availability": [
+  true,
+  true
+ ],
+ "openWB/chargepoint/6/get/ocpp/transaction_id": null,
+ "openWB/chargepoint/6/get/ocpp/previous_chargebox_id": null,
+ "openWB/chargepoint/6/get/ocpp/tag_accepted": false,
+ "openWB/chargepoint/6/get/ocpp/remote_stop": false,
+ "openWB/chargepoint/6/get/ocpp/unlock_stop": false,
+ "openWB/chargepoint/6/get/ocpp/transaction_id_tag": null,
+ "openWB/chargepoint/6/get/ocpp/pending_transactions": [],
+ "openWB/chargepoint/6/get/ocpp/pending_availability": [
+  false,
+  false
+ ],
+ "openWB/chargepoint/6/get/ocpp/reset": false,
+ "openWB/chargepoint/6/get/ocpp/authorization_flow_status": null,
+ "openWB/chargepoint/6/get/ocpp/rfid_stop": false,
+ "openWB/chargepoint/6/get/ocpp/config": {
+  "HeartbeatInterval": {
+   "value": 10,
+   "readonly": false,
+   "type": "int"
+  },
+  "MeterValueSampleInterval": {
+   "value": 20,
+   "readonly": false,
+   "type": "int"
+  },
+  "NumberOfConnectors": {
+   "value": 1,
+   "readonly": true,
+   "type": "int"
+  },
+  "SupportedFeatureProfiles": {
+   "value": "Core,RemoteTrigger",
+   "readonly": true,
+   "type": "str"
+  },
+  "AuthorizeRemoteTxRequests": {
+   "value": true,
+   "readonly": true,
+   "type": "bool"
+  },
+  "MeterValuesSampledData": {
+   "value": "Energy.Active.Import.Register",
+   "readonly": true,
+   "type": "str"
+  },
+  "TransactionMessageAttempts": {
+   "value": 3,
+   "readonly": false,
+   "type": "int"
+  },
+  "TransactionMessageRetryInterval": {
+   "value": 60,
+   "readonly": false,
+   "type": "int"
+  }
+ },
+ "openWB/chargepoint/6/get/ocpp": {
+  "connected": false,
+  "backend_message": null,
+  "remote_start": false,
+  "last_connection_settings": null,
+  "availability": [
+   true,
+   true
+  ],
+  "transaction_id": null,
+  "previous_chargebox_id": null,
+  "tag_accepted": false,
+  "remote_stop": false,
+  "unlock_stop": false,
+  "transaction_id_tag": null,
+  "pending_transactions": [],
+  "pending_availability": [
+   false,
+   false
+  ],
+  "reset": false,
+  "authorization_flow_status": null,
+  "rfid_stop": false,
+  "config": {
+   "HeartbeatInterval": {
+    "value": 10,
+    "readonly": false,
+    "type": "int"
+   },
+   "MeterValueSampleInterval": {
+    "value": 20,
+    "readonly": false,
+    "type": "int"
+   },
+   "NumberOfConnectors": {
+    "value": 1,
+    "readonly": true,
+    "type": "int"
+   },
+   "SupportedFeatureProfiles": {
+    "value": "Core,RemoteTrigger",
+    "readonly": true,
+    "type": "str"
+   },
+   "AuthorizeRemoteTxRequests": {
+    "value": true,
+    "readonly": true,
+    "type": "bool"
+   },
+   "MeterValuesSampledData": {
+    "value": "Energy.Active.Import.Register",
+    "readonly": true,
+    "type": "str"
+   },
+   "TransactionMessageAttempts": {
+    "value": 3,
+    "readonly": false,
+    "type": "int"
+   },
+   "TransactionMessageRetryInterval": {
+    "value": 60,
+    "readonly": false,
+    "type": "int"
+   }
+  }
+ },
+ "openWB/chargepoint/6/get/phases_in_use": 0,
+ "openWB/chargepoint/6/get/plug_state": false,
+ "openWB/chargepoint/6/get/power": 0,
+ "openWB/chargepoint/6/get/powers": [
+  0,
+  0,
+  0
+ ],
+ "openWB/chargepoint/6/get/rfid_timestamp": null,
+ "openWB/chargepoint/6/get/rfid": null,
+ "openWB/chargepoint/6/get/serial_number": null,
+ "openWB/chargepoint/6/get/soc": null,
+ "openWB/chargepoint/6/get/soc_timestamp": null,
+ "openWB/chargepoint/6/get/state_str": "Kein Fahrzeug angesteckt.",
+ "openWB/chargepoint/6/get/vehicle_id": null,
+ "openWB/chargepoint/6/get/version": null,
+ "openWB/chargepoint/6/get/voltages": [
+  231,
+  230,
+  232
+ ],
+ "openWB/chargepoint/6/set/manual_lock": false,
+ "openWB/chargepoint/6/set/current": 0,
+ "openWB/chargepoint/6/set/phases_to_use": 0,
+ "openWB/vehicle/0/get/range": 0.0,
+ "openWB/vehicle/0/get/soc_timestamp": 0,
+ "openWB/vehicle/0/get/fault_state": 0,
+ "openWB/vehicle/0/get/fault_str": "Kein Fehler.",
+ "openWB/vehicle/1/charge_template": 0,
+ "openWB/vehicle/1/ev_template": 0,
+ "openWB/vehicle/1/name": "Familienauto",
+ "openWB/vehicle/1/color": "#17a2b8",
+ "openWB/vehicle/1/info": {
+  "manufacturer": "Skoda",
+  "model": "Enyaq 80"
+ },
+ "openWB/vehicle/1/tag_id": [
+  "04A1B2C3D4"
+ ],
+ "openWB/vehicle/1/charge_without_ocpp": false,
+ "openWB/vehicle/1/get/soc": 58,
+ "openWB/vehicle/1/soc_module/config": {
+  "name": "Manueller SoC",
+  "type": "manual",
+  "official": true,
+  "configuration": {
+   "reset_after_unplug": false
+  }
+ },
+ "openWB/vehicle/1/soc_module/general_config": {
+  "use_soc_from_cp": false,
+  "request_interval_charging": 300,
+  "request_interval_not_charging": 43200,
+  "request_only_plugged": false
+ },
+ "openWB/vehicle/1/get/range": 237.79999999999998,
+ "openWB/vehicle/1/get/soc_timestamp": 0,
+ "openWB/vehicle/1/get/fault_state": 0,
+ "openWB/vehicle/1/get/fault_str": "Kein Fehler.",
+ "openWB/vehicle/2/charge_template": 0,
+ "openWB/vehicle/2/ev_template": 0,
+ "openWB/vehicle/2/name": "Dienstwagen",
+ "openWB/vehicle/2/color": "#6f42c1",
+ "openWB/vehicle/2/info": {
+  "manufacturer": "BMW",
+  "model": "i4"
+ },
+ "openWB/vehicle/2/tag_id": [],
+ "openWB/vehicle/2/charge_without_ocpp": false,
+ "openWB/vehicle/2/get/soc": 81,
+ "openWB/vehicle/2/soc_module/config": {
+  "type": null,
+  "configuration": {}
+ },
+ "openWB/vehicle/2/soc_module/general_config": {
+  "use_soc_from_cp": false,
+  "request_interval_charging": 300,
+  "request_interval_not_charging": 43200,
+  "request_only_plugged": false
+ },
+ "openWB/vehicle/2/get/range": 332.09999999999997,
+ "openWB/vehicle/2/get/soc_timestamp": 0,
+ "openWB/vehicle/2/get/fault_state": 0,
+ "openWB/vehicle/2/get/fault_str": "Kein Fehler.",
+ "openWB/consumer/7/module": {
+  "name": "Heizstab Warmwasser",
+  "info": {
+   "manufacturer": null,
+   "model": null
+  },
+  "type": "elwa_e",
+  "id": 7,
+  "configuration": {
+   "ip_address": "192.168.1.50",
+   "port": 502,
+   "modbus_id": 1
+  },
+  "vendor": "my_pv",
+  "usage": [
+   "suspendable_tunable",
+   "meter_only"
+  ],
+  "color": "#9C65FF"
+ },
+ "openWB/consumer/7/config": {
+  "connected_phases": 1,
+  "phase_1": 1,
+  "max_power": 5000,
+  "min_power": 115,
+  "min_interval": 60,
+  "is_home_consumption_consumer": "auto_home_consumption",
+  "rfid_enabled": false,
+  "valid_tags": [],
+  "rfid_reset": "after_time",
+  "rfid_timeout": 3600
+ },
+ "openWB/consumer/7/extra_meter": null,
+ "openWB/consumer/7/usage": {
+  "chargemode": "instant_charging",
+  "eco_charging": {
+   "price_limit": 0.0002
+  },
+  "scheduled_charging": {
+   "plans": []
+  },
+  "time_charging": {
+   "active": false,
+   "plans": []
+  },
+  "type": "suspendable_tunable",
+  "reset_chargemode": {
+   "active": false,
+   "time": "07:00",
+   "frequency": {
+    "selected": "daily",
+    "once": "2026-12-23",
+    "weekly": [
+     false,
+     false,
+     false,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "chargemode": "instant_charging"
+  },
+  "wait_for_start_active": false
+ },
+ "openWB/consumer/7/get/rfid": null,
+ "openWB/consumer/7/get/rfid_timestamp": null,
+ "openWB/consumer/7/get/charge_state": false,
+ "openWB/consumer/7/get/currents": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "openWB/consumer/7/get/daily_imported": 3100,
+ "openWB/consumer/7/get/error_timestamp": 0,
+ "openWB/consumer/7/get/exported": 0,
+ "openWB/consumer/7/get/fault_str": "Kein Fehler.",
+ "openWB/consumer/7/get/fault_state": 0,
+ "openWB/consumer/7/get/imported": 640000,
+ "openWB/consumer/7/get/phases_in_use": 0,
+ "openWB/consumer/7/get/plug_state": false,
+ "openWB/consumer/7/get/power": 900,
+ "openWB/consumer/7/get/powers": null,
+ "openWB/consumer/7/get/set_power": null,
+ "openWB/consumer/7/get/state": false,
+ "openWB/consumer/7/get/state_str": null,
+ "openWB/consumer/7/get/temperatures": null,
+ "openWB/consumer/7/get/voltages": [
+  230.0,
+  230.0,
+  230.0
+ ],
+ "openWB/system/io/0/config": {
+  "name": "openWB Dimm- & Control-Kit",
+  "type": "dimm_kit",
+  "id": 0,
+  "configuration": {
+   "host": "192.168.1.45",
+   "port": 8899,
+   "modbus_id": 1
+  },
+  "input": {
+   "analog": {
+    "AI1": null,
+    "AI2": null,
+    "AI3": null,
+    "AI4": null,
+    "AI5": null,
+    "AI6": null,
+    "AI7": null,
+    "AI8": null
+   },
+   "digital": {
+    "DI1": false,
+    "DI2": false,
+    "DI3": false,
+    "DI4": false,
+    "DI5": false,
+    "DI6": false,
+    "DI7": false,
+    "DI8": false
+   }
+  },
+  "output": {
+   "analog": {},
+   "digital": {
+    "DO1": false,
+    "DO2": false,
+    "DO3": false,
+    "DO4": false,
+    "DO5": false,
+    "DO6": false,
+    "DO7": false,
+    "DO8": false
+   }
+  }
+ },
+ "openWB/io/states/0/get/analog_input": {
+  "AI1": 0,
+  "AI2": 0,
+  "AI3": 0,
+  "AI4": 0,
+  "AI5": 0,
+  "AI6": 0,
+  "AI7": 0,
+  "AI8": 0
+ },
+ "openWB/io/states/0/get/digital_input": {
+  "DI1": false,
+  "DI2": false,
+  "DI3": false,
+  "DI4": false,
+  "DI5": false,
+  "DI6": false,
+  "DI7": false,
+  "DI8": false
+ },
+ "openWB/io/states/0/get/analog_output": {},
+ "openWB/io/states/0/get/digital_output": {
+  "DO1": false,
+  "DO2": false,
+  "DO3": false,
+  "DO4": false,
+  "DO5": false,
+  "DO6": false,
+  "DO7": false,
+  "DO8": false
+ },
+ "openWB/io/states/0/get/fault_state": 0,
+ "openWB/io/states/0/get/fault_str": "Kein Fehler.",
+ "openWB/io/action/0/config": {
+  "name": "Dimmen per EMS",
+  "id": 0,
+  "configuration": {
+   "io_device": 0,
+   "input_pattern": [
+    {
+     "value": true,
+     "matrix": {}
+    },
+    {
+     "value": false,
+     "matrix": {}
+    }
+   ],
+   "devices": [],
+   "max_import_power": 0,
+   "fixed_import_power": 0
+  },
+  "type": "dimming",
+  "group": "controllable_consumers"
+ },
+ "openWB/io/action/0/timestamp": null,
+ "openWB/bat/get/power": 1500,
+ "openWB/bat/get/soc": 62,
+ "openWB/bat/get/imported": 3120000,
+ "openWB/bat/get/exported": 2870000,
+ "openWB/bat/get/daily_imported": 6200,
+ "openWB/bat/get/daily_exported": 3900,
+ "openWB/pv/get/power": -7420,
+ "openWB/pv/get/exported": 21874000,
+ "openWB/pv/get/daily_exported": 38200,
+ "openWB/pv/get/monthly_exported": 214000,
+ "openWB/pv/get/yearly_exported": 7940000,
+ "openWB/pv/get/fault_state": 0,
+ "openWB/pv/get/fault_str": "Kein Fehler.",
+ "openWB/chargepoint/get/imported": 7070000,
+ "openWB/chargepoint/get/exported": 0,
+ "openWB/chargepoint/get/daily_imported": 9400,
+ "openWB/chargepoint/get/daily_exported": 0,
+ "openWB/consumer/get/power": 900,
+ "openWB/counter/set/home_consumption": 1160,
+ "openWB/optional/ep/controllable": true,
+ "openWB/optional/ep/flexible_tariff/get/fault_state": 0,
+ "openWB/optional/ep/flexible_tariff/get/fault_str": "Kein Fehler.",
+ "openWB/optional/ep/grid_fee/get/fault_state": 0,
+ "openWB/optional/ep/grid_fee/get/fault_str": "Kein Fehler.",
+ "openWB/optional/forecast/get/fault_state": 0,
+ "openWB/optional/forecast/get/fault_str": "Kein Fehler.",
+ "openWB/optional/forecast/get/today_kwh": 41.2,
+ "openWB/optional/forecast/get/tomorrow_kwh": 36.8,
+ "openWB/system/boot_done": true,
+ "openWB/system/update_in_progress": false,
+ "openWB/system/version": "2.2.0 (Demo)",
+ "openWB/system/current_branch_commit": "2026-12-23 12:00:00 [demo]",
+ "openWB/system/current_missing_commits": [],
+ "openWB/system/current_commit_hash": "0000000",
+ "openWB/system/os_version": "Debian 13 (trixie)",
+ "openWB/optional/rfid/tags/0": {
+  "key": "04A1B2C3D4",
+  "name": "Karte Familie",
+  "comment": ""
+ },
+ "openWB/system/log_data_ready": true
+}
