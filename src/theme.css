@@ -1,0 +1,348 @@
+/* Farben und Grundformen der Einstellungen. Hell und dunkel unterscheiden sich nur in diesen Variablen. */
+:root {
+  --page: #eceef3;
+  --surface: #fff;
+  --field: #eceef3;
+  --hover: #dfe3eb;
+  --ink: #1f2733;
+  --muted: #566172;
+  --line: #dfe3ea;
+  --accent: #00336e;
+  --on-accent: #fff;
+  --off: #8a93a1;
+  --positive: #1b7a3d;
+  --caution: #8a4508;
+  --critical: #b3261e;
+  --info-soft: #eef3fa;
+  --positive-soft: #e6f4ea;
+  --caution-soft: #fdf0e3;
+  --critical-soft: #fceceb;
+  --light: var(--field);
+  --dark: var(--ink);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --page: #242526;
+  --surface: #313235;
+  --field: #242526;
+  --hover: #3b3d42;
+  --ink: #e8eaee;
+  --muted: #b6bcc6;
+  --line: #45474c;
+  --accent: #2aa8ff;
+  --on-accent: #0b1a26;
+  --off: #7f858f;
+  --positive: #7fd69a;
+  --caution: #f2b67f;
+  --critical: #ff9d95;
+  --info-soft: #2b3440;
+  --positive-soft: #263a2e;
+  --caution-soft: #41352a;
+  --critical-soft: #452e2d;
+  color-scheme: dark;
+}
+
+body {
+  font-family: "Avenir", "Helvetica", "Arial", sans-serif;
+  background-color: var(--page);
+  color: var(--ink);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+hr {
+  border-top-color: var(--line);
+}
+
+:focus-visible {
+  outline: 3px solid #5c93d1;
+  outline-offset: 2px;
+}
+
+/* Karten: außen eine Fläche, innen nur Linien */
+.card {
+  background-color: var(--surface);
+  border: 0 !important;
+  border-radius: 12px;
+}
+
+.card .card {
+  border: 1px solid var(--line) !important;
+  border-radius: 10px;
+}
+
+.card > .card-header,
+.card > .card-body,
+.card > .card-footer {
+  background-color: transparent !important;
+  color: inherit;
+}
+
+.card > .card-footer {
+  border-top-color: var(--line);
+}
+
+/* Schaltflächen: eine Hauptfarbe, Rot nur für Löschen und Zurücksetzen */
+.btn,
+.btn:focus {
+  box-shadow: none !important;
+}
+
+.btn {
+  border-radius: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.btn-sm {
+  min-height: 36px;
+}
+
+.btn-success,
+.btn-success:hover,
+.btn-primary,
+.btn-primary:hover {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+.btn-secondary,
+.btn-info,
+.btn-warning,
+.btn-light {
+  background-color: var(--field);
+  border-color: var(--field);
+  color: var(--ink);
+}
+
+.btn-secondary:is(:hover, :focus, :active),
+.btn-info:is(:hover, :focus, :active),
+.btn-warning:is(:hover, :focus, :active),
+.btn-light:is(:hover, :focus, :active) {
+  background-color: var(--hover) !important;
+  border-color: var(--hover) !important;
+  color: var(--ink) !important;
+}
+
+.btn-danger,
+.btn-danger:hover {
+  background-color: var(--critical-soft) !important;
+  border-color: var(--critical-soft) !important;
+  color: var(--critical) !important;
+}
+
+[class*="btn-outline-"],
+[class*="btn-outline-"]:hover {
+  background-color: transparent !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+/* Eingaben */
+.form-control,
+.input-group-text {
+  min-height: 44px;
+  background-color: var(--field);
+  border-color: var(--field);
+  color: var(--ink);
+}
+
+.form-control {
+  border-radius: 8px;
+}
+
+.form-control:focus {
+  background-color: var(--field);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--ink);
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+  background-color: var(--field);
+  color: var(--muted);
+}
+
+.form-control:invalid,
+.form-control.invalid {
+  background-color: var(--critical-soft) !important;
+  border-color: var(--critical);
+}
+
+.form-control::placeholder {
+  color: var(--muted);
+}
+
+.input-group-append > .input-group-text:last-child {
+  min-width: 56px;
+}
+
+.input-group-text {
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.input-group-text.bg-success {
+  background-color: var(--accent) !important;
+  color: var(--on-accent);
+}
+
+/* Hinweise */
+.alert {
+  border: 0;
+  border-radius: 10px;
+}
+
+.alert-info,
+.alert-primary,
+.alert-secondary,
+.alert-light,
+.alert-dark {
+  background-color: var(--info-soft);
+  color: var(--ink);
+}
+
+.alert-success {
+  background-color: var(--positive-soft);
+  color: var(--ink);
+}
+
+.alert-warning {
+  background-color: var(--caution-soft);
+  color: var(--caution);
+}
+
+.alert-danger {
+  background-color: var(--critical-soft);
+  color: var(--critical);
+}
+
+.alert a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.text-success {
+  color: var(--positive) !important;
+}
+
+.text-warning {
+  color: var(--caution) !important;
+}
+
+.text-danger {
+  color: var(--critical) !important;
+}
+
+.text-info {
+  color: var(--accent) !important;
+}
+
+.text-muted,
+.text-secondary {
+  color: var(--muted) !important;
+}
+
+.text-dark,
+.text-light,
+.text-body {
+  color: var(--ink) !important;
+}
+
+.bg-light,
+.bg-white {
+  background-color: var(--surface) !important;
+  color: var(--ink);
+}
+
+.border,
+.border-secondary {
+  border-color: var(--line) !important;
+}
+
+/* Dialoge, Menüs, Tabellen */
+.modal-content,
+.dropdown-menu {
+  background-color: var(--surface);
+  border: 0;
+  border-radius: 12px;
+  color: var(--ink);
+}
+
+.dropdown-menu {
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header,
+.modal-footer {
+  border: 0;
+}
+
+.modal-header {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+.modal-title {
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.close {
+  color: inherit;
+  text-shadow: none;
+}
+
+.dropdown-item {
+  color: var(--ink);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--hover);
+  color: var(--ink);
+}
+
+.table,
+.table-hover tbody tr:hover {
+  color: var(--ink);
+}
+
+.table th,
+.table td {
+  border-color: var(--line);
+}
+
+.pagination .page-link {
+  text-decoration: none;
+  background-color: var(--field);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.badge-light {
+  background-color: var(--field);
+  color: var(--ink);
+}
+
+h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Symbole in der vom Anwender gewählten Farbe */
+.fa-border {
+  border: 0;
+  border-radius: 6px;
+}

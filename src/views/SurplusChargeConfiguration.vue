@@ -158,6 +158,16 @@
           </openwb-base-alert>
         </div>
         <div v-else>
+          <openwb-surplus-charge-diagram
+            :switch-on-threshold="
+              $store.state.mqtt['openWB/general/chargemode_config/surplus/vehicle/switch_on_threshold']
+            "
+            :switch-on-delay="$store.state.mqtt['openWB/general/chargemode_config/surplus/vehicle/switch_on_delay']"
+            :switch-off-threshold="
+              $store.state.mqtt['openWB/general/chargemode_config/surplus/vehicle/switch_off_threshold']
+            "
+            :switch-off-delay="$store.state.mqtt['openWB/general/chargemode_config/surplus/vehicle/switch_off_delay']"
+          />
           <openwb-base-alert :subtype="chargingSwitchRange < 1400 ? 'danger' : 'info'">
             Die Differenzleistung zw. Ein- und Abschaltschwelle sollte mind. 1,4 kW (230V x 6A) betragen. (Konfiguriert:
             {{ (chargingSwitchRange / 1000).toLocaleString(undefined) }}&nbsp;kW)
@@ -393,6 +403,7 @@
 <script>
 import ComponentState from "../components/mixins/ComponentState.vue";
 import SystemVersion from "../components/mixins/SystemVersion.vue";
+import OpenwbSurplusChargeDiagram from "../components/OpenwbSurplusChargeDiagram.vue";
 
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
@@ -405,7 +416,7 @@ library.add(fasCarBattery, fasCarSide, fasBatteryHalf);
 
 export default {
   name: "OpenwbSurplusChargeConfigView",
-  components: {},
+  components: { OpenwbSurplusChargeDiagram },
   mixins: [ComponentState, SystemVersion],
   emits: ["save", "reset", "defaults"],
   data() {

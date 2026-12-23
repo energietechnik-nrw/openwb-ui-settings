@@ -8,6 +8,7 @@ import camelCase from "lodash/camelCase";
 
 import "bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "./theme.css";
 
 import axios from "axios";
 import VueAxios from "vue-axios";

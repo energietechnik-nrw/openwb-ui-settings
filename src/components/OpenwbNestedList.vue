@@ -287,64 +287,44 @@ export default {
 
 <style scoped>
 .dragArea {
-  min-height: 40px;
-  color: #e9ecef;
+  min-height: 48px;
+  height: auto;
+  padding: 4px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--ink);
   list-style-type: none;
-  border: 1px solid var(--dark);
-  border-radius: 3px;
-  padding: 0px;
 }
 
-.dragArea ul {
-  background-color: var(--light);
+.dragArea .dragArea {
+  width: auto !important;
+  margin: 0 8px 8px 24px;
 }
 
 .dragArea li {
-  position: relative;
-  top: 0px;
-  left: 0px;
-  padding-left: 40px;
-  margin: 5px;
-  border: 1px solid var(--dark);
-  border-radius: 3px;
-  background-color: var(--dark);
+  margin: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--surface);
 }
 
 .handle {
-  float: left;
-  background-position: center center;
-  background-repeat: no-repeat;
-  margin-left: -35px;
-  margin-right: 5px;
-  font-size: 1.1em;
-  color: var(--light);
-  cursor: pointer;
+  margin-right: 10px;
+  color: var(--muted);
+  cursor: grab;
+}
+
+.handle + svg {
+  margin-right: 8px;
 }
 
 .element-titel {
   display: flex;
   justify-content: space-between;
-  padding: 7px;
-  background: var(--info);
-  border: 1px solid var(--dark);
-  border-radius: 3px;
-}
-
-.element-titel.counter {
-  background-color: var(--danger);
-}
-
-.element-titel.charge-point {
-  background-color: var(--primary);
-}
-
-.element-titel.inverter {
-  background-color: var(--success);
-}
-
-.element-titel.battery {
-  background-color: var(--warning);
-  color: var(--dark);
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
 }
 
 .element-label {
@@ -354,27 +334,14 @@ export default {
   gap: 0.5rem;
 }
 
-.element-titel.consumer {
-  background-color: var(--purple);
-}
-
-.element-titel.group {
-  background-color: var(--secondary);
-}
-
 .group-rename-input {
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--light);
-  color: var(--light);
+  border-bottom: 1px solid currentColor;
   font: inherit;
   outline: none;
   width: auto;
 }
-.element-titel.vehicle {
-  background-color: var(--info);
-}
-
 .element-actions {
   cursor: pointer;
 }

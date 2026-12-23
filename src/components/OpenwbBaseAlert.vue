@@ -23,7 +23,7 @@ export default {
 
 <style scoped>
 .card-text.alert {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  margin: 8px 0;
 }
 
 .card-text :deep(p:last-of-type) {

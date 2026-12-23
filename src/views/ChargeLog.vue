@@ -946,9 +946,9 @@ export default {
   max-width: 22rem;
   white-space: normal;
   padding: 0.5rem;
-  border-left: 3px solid #ffc107;
-  background-color: #fff3cd;
-  color: #664d03;
+  border-radius: 8px;
+  background-color: var(--caution-soft);
+  color: var(--caution);
 }
 
 .hide {
@@ -974,14 +974,31 @@ export default {
   overflow-x: scroll;
 }
 
-:deep(.vtl-table .vtl-thead .vtl-thead-th) {
-  color: var(--light);
-  background-color: var(--dark);
-  border-color: var(--dark);
+.charge-log-table :deep(.vtl-card),
+.charge-log-totals :deep(.vtl-card),
+:deep(.vtl-table),
+:deep(.vtl-tbody-td),
+:deep(.vtl-paging) {
+  background-color: var(--surface);
+  color: var(--ink);
 }
 
-:deep(.table-bordered td) {
-  border-color: var(--secondary);
+:deep(.vtl-paging-count-dropdown),
+:deep(.vtl-paging-page-dropdown) {
+  border: 0;
+  background-color: var(--field);
+  color: var(--ink);
+}
+
+:deep(.vtl-table .vtl-thead .vtl-thead-th) {
+  color: var(--muted);
+  background-color: var(--surface);
+  border-color: var(--line);
+}
+
+:deep(.vtl-table td),
+:deep(.vtl-table th) {
+  border-color: var(--line) !important;
 }
 
 :deep(.vtl-card-body .vtl-row:first-child > div) {
@@ -990,15 +1007,15 @@ export default {
 }
 
 :deep(.vtl-table .vtl-tbody .vtl-tbody-tr:hover) {
-  background-color: #d1ecf1;
+  background-color: var(--hover);
 }
 
 :deep(.vtl-table .vtl-tbody .vtl-tbody-tr:nth-child(odd):not(:hover)) {
-  background-color: var(--light);
+  background-color: var(--surface);
 }
 
 :deep(.vtl-table .vtl-tbody .vtl-tbody-tr:nth-child(even):not(:hover)) {
-  background-color: var(--white);
+  background-color: var(--surface);
 }
 
 :deep(.vtl-paging) {
@@ -1020,6 +1037,8 @@ export default {
 :deep(.tag) {
   border-radius: 10px;
   padding: 2px 5px;
+  background-color: var(--field) !important;
+  color: var(--ink);
 }
 
 :deep(.progress) {

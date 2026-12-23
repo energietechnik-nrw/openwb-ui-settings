@@ -6,7 +6,7 @@
     <div
       v-if="title !== undefined || $slots.header"
       class="card-header py-1"
-      :class="'bg-' + subtype"
+      :class="['bg-' + subtype, { clickable: collapsible }]"
       @click="toggleBody"
     >
       <div class="form-group mb-0">
@@ -138,81 +138,73 @@ export default {
 
 <style scoped>
 .card {
-  margin-bottom: 1rem;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  margin-bottom: 1.5rem;
+}
+
+.card :deep(.card) {
+  margin-bottom: 0.75rem;
 }
 
 .card :deep(.card:last-of-type) {
   margin-bottom: 0;
 }
 
-.card .card-header {
-  font-weight: bold;
+.card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: 56px;
   border-bottom: none;
-  min-height: 2.5em;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
-.card-header > .card-actions > .card-actions {
-  font-size: 90%;
-  font-weight: normal;
+.card-header > .form-group {
+  flex: 1 1 0;
+  min-width: 0;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.card-header + .card-body {
+  padding-top: 0.25rem;
+}
+
+.card-header.clickable:hover {
+  background-color: var(--hover) !important;
+  border-radius: inherit;
 }
 
 .card-actions {
   display: flex;
   align-items: center;
   flex-wrap: nowrap;
+  font-size: 1rem;
+  font-weight: normal;
 }
 
 .card-actions :deep(.pill) {
-  border-radius: 10px;
-  padding: 5px;
-  border-width: 2px;
-  border-style: solid;
+  padding: 2px 10px;
+  border-radius: 12px;
+  background-color: var(--field);
+  color: var(--ink);
 }
 
-.card-header.bg-secondary .btn-outline-info:not(.active):not(:hover),
-.card-header.bg-success .btn-outline-info:not(.active):not(:hover),
-.card-header.bg-primary .btn-outline-info:not(.active):not(:hover) {
-  background-color: white;
-}
+@media (max-width: 575.98px) {
+  .card-header,
+  .card-body {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
 
-.card-header.bg-success .btn-outline-info.focus {
-  box-shadow: 0 0 0 0.2rem white;
-}
-
-.card-header.bg-success .btn-outline-info.active,
-.card-header.bg-success .btn-outline-info:hover {
-  border-color: white;
-}
-
-.card.border-white {
-  background-color: bg-border-white; /* Ensure this matches the background color of other elements */
-}
-
-.card-header :deep(.card.border-white) {
-  background-color: inherit; /* Change this to match the background color of the card body */
-}
-
-.card-body.border-radius-top-inherit {
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
-}
-
-.card-body.border-radius-bottom-inherit {
-  border-bottom-left-radius: inherit;
-  border-bottom-right-radius: inherit;
+  .card-header > .card-actions {
+    margin-left: 0.5rem !important;
+  }
 }
 
 .header-left-wrapper {
   display: flex;
   align-items: center;
-  flex-direction: row;
-}
-
-.header-left-wrapper > *:last-child {
-  margin-right: 0.5rem;
+  gap: 0.6rem;
 }
 </style>

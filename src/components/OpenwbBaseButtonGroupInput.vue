@@ -10,7 +10,23 @@
       <slot name="help" />
     </template>
     <template #default>
+      <label
+        v-if="isSwitch"
+        class="switch"
+      >
+        <span class="switch-text">{{ buttons.find((button) => button.buttonValue === value).text }}</span>
+        <input
+          v-model="value"
+          type="checkbox"
+          role="switch"
+          :aria-label="title"
+          :disabled="disabled"
+          v-bind="$attrs"
+          @change="$emit('button-click', $event.target.checked)"
+        />
+      </label>
       <div
+        v-else
         ref="container"
         class="btn-group-multi"
       >
@@ -76,6 +92,14 @@ export default {
         this.$emit("update:modelValue", newValue);
       },
     },
+    // Ja/Nein und An/Aus als Schalter, alles andere als Auswahl nebeneinander
+    isSwitch() {
+      return (
+        typeof this.value === "boolean" &&
+        this.buttons.length === 2 &&
+        this.buttons.every((button) => ["Nein", "Ja", "Aus", "An"].includes(button.text) && !button.disabled)
+      );
+    },
     maxButtonsPerRowAuto() {
       if (this.containerWidth <= 200) return 1;
       if (this.containerWidth <= 360) return 2;
@@ -122,21 +146,54 @@ export default {
   width: 100%;
 }
 
-.btn-group-multi :deep(.btn-group:not(:first-child)) {
-  margin-top: -1px; /* collapse shared border with row above */
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 5px;
+  cursor: pointer;
 }
 
-/* Rows other than first row: remove top outer corners */
-.btn-group-multi :deep(.btn-group:not(:first-child) .btn:first-child),
-.btn-group-multi :deep(.btn-group:not(:first-child) .btn:last-child) {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+.switch-text {
+  color: var(--muted);
 }
 
-/* Rows other than last row: remove bottom outer corners */
-.btn-group-multi :deep(.btn-group:not(:last-child) .btn:first-child),
-.btn-group-multi :deep(.btn-group:not(:last-child) .btn:last-child) {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+.switch input {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 32px;
+  margin: 0;
+  border-radius: 16px;
+  background-color: var(--off);
+  appearance: none;
+  cursor: inherit;
+  transition: background-color 0.15s;
+}
+
+.switch input::before {
+  content: "";
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #fff;
+  transition: transform 0.15s;
+}
+
+.switch input:checked {
+  background-color: var(--accent);
+}
+
+.switch input:checked::before {
+  transform: translateX(22px);
+}
+
+.switch input:disabled {
+  opacity: 0.5;
 }
 </style>

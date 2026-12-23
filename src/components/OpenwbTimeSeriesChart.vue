@@ -136,6 +136,12 @@ export default {
       };
     },
   },
+  created() {
+    // take text and line colors from the selected theme
+    const style = getComputedStyle(document.documentElement);
+    Chart.defaults.color = style.getPropertyValue("--muted");
+    Chart.defaults.borderColor = style.getPropertyValue("--line");
+  },
   methods: {
     getEndOfToday() {
       return new Date().setHours(23, 59, 59, 999).valueOf();

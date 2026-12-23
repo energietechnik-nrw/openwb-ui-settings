@@ -208,14 +208,14 @@ export default {
 }
 
 #message-indicator .fa-layers {
-  font-size: 175%;
+  font-size: 150%;
 }
 
 .openwb-toast-container {
   position: fixed !important;
-  z-index: 2000;
+  z-index: 1025;
   right: 0;
-  top: 55px;
+  top: 60px;
   padding: 0.25rem;
   width: 275px;
 }
@@ -223,8 +223,7 @@ export default {
 .openwb-toast-container.full-height {
   bottom: 0;
   overflow-y: auto;
-  background-color: var(--dark);
-  border: 1px solid var(--dark);
-  box-shadow: -4px 0 8px 4px rgba(0, 0, 0, 0.15);
+  background-color: var(--page);
+  border-left: 1px solid var(--line);
 }
 </style>

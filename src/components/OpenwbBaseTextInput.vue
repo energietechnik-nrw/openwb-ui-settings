@@ -14,15 +14,14 @@
     <template #default>
       <div class="w-100">
         <div class="input-group">
-          <div class="input-group-prepend">
+          <div
+            v-if="$slots.prepend || subtype !== 'text'"
+            class="input-group-prepend"
+          >
             <div class="input-group-text">
               <slot name="prepend">
                 <font-awesome-icon
-                  v-if="subtype == 'text'"
-                  :icon="['fas', 'keyboard']"
-                />
-                <font-awesome-icon
-                  v-else-if="subtype == 'email'"
+                  v-if="subtype == 'email'"
                   :icon="['fas', 'envelope']"
                 />
                 <font-awesome-icon
@@ -221,7 +220,6 @@ import BaseSettingComponents from "./mixins/BaseSettingComponents.vue";
 
 import { library } from "@fortawesome/fontawesome-svg-core";
 import {
-  faKeyboard as fasKeyboard,
   faEnvelope as fasEnvelope,
   faNetworkWired as fasNetworkWired,
   faGlobe as fasGlobe,
@@ -238,7 +236,6 @@ import { faEye as farEye, faEyeSlash as farEyeSlash } from "@fortawesome/free-re
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 
 library.add(
-  fasKeyboard,
   fasEnvelope,
   fasNetworkWired,
   fasGlobe,
@@ -443,9 +440,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-input:invalid {
-  background-color: pink;
-}
-</style>

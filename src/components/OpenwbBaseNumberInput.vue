@@ -13,11 +13,12 @@
     </template>
     <template #default>
       <div class="input-group">
-        <div class="input-group-prepend">
+        <div
+          v-if="$slots.prepend"
+          class="input-group-prepend"
+        >
           <div class="input-group-text">
-            <slot name="prepend">
-              <font-awesome-icon :icon="['fas', 'calculator']" />
-            </slot>
+            <slot name="prepend" />
           </div>
         </div>
         <input
@@ -52,16 +53,9 @@
 import OpenwbBaseSettingElement from "./OpenwbBaseSettingElement.vue";
 import BaseSettingComponents from "./mixins/BaseSettingComponents.vue";
 
-import { library } from "@fortawesome/fontawesome-svg-core";
-import { faCalculator as fasCalculator } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-
-library.add(fasCalculator);
-
 export default {
   name: "OpenwbNumberInput",
   components: {
-    FontAwesomeIcon,
     OpenwbBaseSettingElement,
   },
   mixins: [BaseSettingComponents],
@@ -94,9 +88,8 @@ export default {
 </script>
 
 <style scoped>
-input.invalid,
-input:invalid {
-  background-color: pink;
+input {
+  text-align: right;
 }
 
 /* hide spinner buttons if input element is readonly or disabled */

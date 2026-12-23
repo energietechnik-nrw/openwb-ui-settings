@@ -102,9 +102,19 @@ export default {
 
 <style scoped>
 .toast {
+  border-width: 2px;
+  border-radius: 10px;
+  background-color: var(--surface);
+  color: var(--ink);
   opacity: 1;
-  border: 1px solid rgba(0, 0, 0, 0.1);
 }
+
+.toast-header {
+  border-bottom: 0;
+  background-color: transparent !important;
+  color: inherit;
+}
+
 .toast:not(:last-child) {
   margin-bottom: 0.25rem !important;
 }

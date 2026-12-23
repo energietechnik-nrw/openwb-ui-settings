@@ -1,13 +1,8 @@
 <template>
-  <header>
-    <nav-bar @send-command="sendCommand" />
-  </header>
-  <div
-    role="main"
-    class="container"
-  >
+  <nav-bar @send-command="sendCommand" />
+  <main class="page-main">
     <div id="content">
-      <h1>{{ $route.meta.heading }}</h1>
+      <h1>{{ $route.meta.heading?.split(" - ").pop() }}</h1>
       <router-view
         @save="saveValues"
         @reset="resetValues"
@@ -15,8 +10,7 @@
         @send-command="sendCommand"
       />
     </div>
-  </div>
-  <page-footer />
+  </main>
   <mqtt-connection-state
     :connected="connected"
     :initial-connection-pending="initialConnectionState === 'pending'"
@@ -33,7 +27,6 @@
 
 <script>
 import NavBar from "./components/OpenwbPageNavbar.vue";
-import PageFooter from "./components/OpenwbPageFooter.vue";
 import UserInfo from "./components/OpenwbPageUser.vue";
 import MqttConnectionState from "./components/OpenwbPageMqttConnectionState.vue";
 import Messages from "./components/OpenwbPageMessages.vue";
@@ -48,7 +41,6 @@ export default {
   name: "OpenwbSettingsApp",
   components: {
     NavBar,
-    PageFooter,
     UserInfo,
     MqttConnectionState,
     Messages,
@@ -536,13 +528,24 @@ export default {
 
 <style>
 #app {
-  font-family: "Avenir", "Helvetica", "Arial", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-.container[role="main"] {
-  padding: 60px 15px 30px;
+.page-main {
+  margin-left: 280px;
+  padding: 36px 32px 0;
+}
+
+#content {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+#content > h1 {
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  font-weight: 700;
 }
 
 .clickable {
@@ -571,9 +574,7 @@ export default {
 }
 
 .bg-warning,
-.bg-pink,
-.bg-light,
-.bg-white {
+.bg-pink {
   color: #212529;
 }
 
@@ -593,13 +594,15 @@ export default {
   background-color: var(--purple) !important;
 }
 
-@media (min-width: 1600px) {
-  .container,
-  .container-lg,
-  .container-md,
-  .container-sm,
-  .container-xl {
-    max-width: 1500px !important;
+@media (max-width: 991.98px) {
+  .page-main {
+    margin-left: 0;
+    padding: 72px 12px 69px;
+  }
+
+  #content > h1 {
+    margin: 0.5rem 4px 1rem;
+    font-size: 1.6rem;
   }
 }
 </style>

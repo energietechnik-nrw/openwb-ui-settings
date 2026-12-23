@@ -402,7 +402,8 @@ export default {
   gap: 0.3em;
   padding: 0.2em 0.2em;
   border-radius: 1em;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--field) !important;
+  color: var(--ink);
 }
 
 .non-selectable {

@@ -25,67 +25,45 @@
   >
     Willst Du wirklich alle Werte dieser Seite auf die Werkseinstellungen zurücksetzen?
   </openwb-base-modal-dialog>
-  <div class="row justify-content-center mb-1 w-100">
-    <div class="col-md-4 d-flex py-1 justify-content-center">
-      <button
-        :id="saveId"
-        type="button"
-        class="btn btn-block"
-        :class="[{ disabled: saveDisabled }, saveDisabled ? 'btn-outline-success' : 'btn-success']"
-        :disabled="saveDisabled"
-        @click="saveSettings"
-      >
-        {{ saveLabel }}
-        <font-awesome-icon :icon="['fas', 'check']" />
-      </button>
-    </div>
-    <div
+  <div class="submit-bar">
+    <button
+      :id="saveId"
+      type="button"
+      class="btn"
+      :class="[{ disabled: saveDisabled }, saveDisabled ? 'btn-outline-success' : 'btn-success']"
+      :disabled="saveDisabled"
+      @click="saveSettings"
+    >
+      {{ saveLabel }}
+    </button>
+    <button
       v-if="!hideReset"
-      class="col-md-4 d-flex py-1 justify-content-center"
+      :id="resetId"
+      type="button"
+      class="btn"
+      :class="[{ disabled: resetDisabled }, resetDisabled ? 'btn-outline-warning' : 'btn-warning']"
+      :disabled="resetDisabled"
+      @click="showResetModal"
     >
-      <button
-        :id="resetId"
-        type="button"
-        class="btn btn-block"
-        :class="[{ disabled: resetDisabled }, resetDisabled ? 'btn-outline-warning' : 'btn-warning']"
-        :disabled="resetDisabled"
-        @click="showResetModal"
-      >
-        {{ resetLabel }}
-        <font-awesome-icon :icon="['fas', 'undo']" />
-      </button>
-    </div>
-    <div
+      {{ resetLabel }}
+    </button>
+    <button
       v-if="!hideDefaults"
-      class="col-md-4 d-flex py-1 justify-content-center"
+      :id="defaultsId"
+      type="button"
+      class="btn"
+      :class="[{ disabled: defaultsDisabled }, defaultsDisabled ? 'btn-outline-danger' : 'btn-danger']"
+      :disabled="defaultsDisabled"
+      @click="showDefaultsModal"
     >
-      <button
-        :id="defaultsId"
-        type="button"
-        class="btn btn-block"
-        :class="[{ disabled: defaultsDisabled }, defaultsDisabled ? 'btn-outline-danger' : 'btn-danger']"
-        :disabled="defaultsDisabled"
-        @click="showDefaultsModal"
-      >
-        {{ defaultsLabel }}
-        <font-awesome-icon :icon="['fas', 'times']" />
-      </button>
-    </div>
+      {{ defaultsLabel }}
+    </button>
   </div>
 </template>
 
 <script>
-import { library } from "@fortawesome/fontawesome-svg-core";
-import { faCheck as fasCheck, faUndo as fasUndo, faTimes as fasTimes } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-
-library.add(fasCheck, fasUndo, fasTimes);
-
 export default {
   name: "OpenwbSubmitButtons",
-  components: {
-    FontAwesomeIcon,
-  },
   props: {
     formName: { type: String, default: undefined },
     hideReset: { type: Boolean, default: false },
@@ -147,3 +125,30 @@ export default {
   },
 };
 </script>
+
+<style scoped>
+.submit-bar {
+  position: sticky;
+  z-index: 10;
+  bottom: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 12px;
+  margin: 0 -32px;
+  padding: 12px 32px;
+  border-top: 1px solid var(--line);
+  background-color: var(--page);
+}
+
+@media (max-width: 991.98px) {
+  .submit-bar {
+    bottom: 69px;
+    margin: 0 -12px;
+    padding: 12px;
+  }
+
+  .submit-bar .btn {
+    flex: 1 1 auto;
+  }
+}
+</style>

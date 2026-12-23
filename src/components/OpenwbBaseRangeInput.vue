@@ -16,14 +16,14 @@
         <div class="vaRow mb-1 w-100">
           <label
             v-if="label"
-            class="col-2 pl-0 col-form-label valueLabel"
+            class="col-form-label valueLabel"
             :for="`${uid}-button`"
           >
             {{ label }}
           </label>
           <button
             :id="`${uid}-button`"
-            class="col-1 btn btn-block btn-info px-0"
+            class="btn btn-secondary"
             type="button"
             @click="decrement"
           >
@@ -41,7 +41,7 @@
             />
           </div>
           <button
-            class="col-1 btn btn-block btn-info px-0"
+            class="btn btn-secondary"
             type="button"
             @click="increment"
           >
@@ -163,5 +163,17 @@ export default {
   /* vertical alignment of content in rows */
   display: flex;
   align-items: center;
+}
+
+.valueLabel {
+  order: 1;
+  min-width: 5.5em;
+  text-align: right;
+  font-weight: 600;
+}
+
+.rangeInput {
+  height: 44px;
+  accent-color: var(--accent);
 }
 </style>

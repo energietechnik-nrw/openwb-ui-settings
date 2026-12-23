@@ -1589,6 +1589,12 @@ export default {
       immediate: true,
     },
   },
+  created() {
+    // take text and line colors from the selected theme
+    const style = getComputedStyle(document.documentElement);
+    Chart.defaults.color = style.getPropertyValue("--muted");
+    Chart.defaults.borderColor = style.getPropertyValue("--line");
+  },
   mounted() {
     if (this.logDataReady) {
       this.init();
@@ -2285,7 +2291,7 @@ export default {
 
 <style scoped>
 .calculation-basis {
-  border-left: 3px solid #6c757d;
+  border-left: 3px solid var(--line);
   padding: 0.5rem 0 0.5rem 0.9rem;
   font-size: 0.9rem;
 }

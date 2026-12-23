@@ -3,7 +3,7 @@
     <label
       v-for="button in buttons"
       :key="button.buttonValue"
-      class="btn btn-same-size btn-centered"
+      class="btn"
       :class="[
         { active: modelValue === button.buttonValue },
         { disabled: disabled || button.disabled },
@@ -24,26 +24,14 @@
         <slot :name="'label-' + button.buttonValue">
           {{ button.text }}
         </slot>
-        <span>&nbsp;</span>
-        <font-awesome-icon
-          :icon="['fas', 'check']"
-          :style="[value == button.buttonValue ? 'visibility: visible' : 'visibility: hidden']"
-        />
       </span>
     </label>
   </div>
 </template>
 
 <script>
-import { library } from "@fortawesome/fontawesome-svg-core";
-import { faCheck as fasCheck } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
-
-library.add(fasCheck);
-
 export default {
   name: "OpenwbButtonRow",
-  components: { FontAwesomeIcon },
   inheritAttrs: false,
   props: {
     buttons: { type: Array, required: true },
@@ -66,13 +54,38 @@ export default {
 </script>
 
 <style scoped>
-.btn.btn-centered {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+.btn-group {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background-color: var(--field);
 }
 
-.btn.btn-same-size {
-  flex-basis: 10px !important; /* make buttons the same size */
+.btn-group + .btn-group {
+  margin-top: 0;
+}
+
+.btn-group .btn {
+  display: flex;
+  flex: 1 1 10px; /* make buttons the same size */
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  min-height: 40px;
+  padding: 4px 6px;
+  border: 0 !important;
+  border-radius: 7px !important;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+.btn-group .btn.active {
+  background-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+  font-weight: 600;
+}
+
+.btn-group .btn:focus-within:has(:focus-visible) {
+  outline: 3px solid #5c93d1;
 }
 </style>

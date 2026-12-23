@@ -134,9 +134,3 @@ export default {
   },
 };
 </script>
-
-<style scoped>
-textarea:invalid {
-  background-color: pink;
-}
-</style>

@@ -59,17 +59,17 @@ export default {
 
 <style scoped>
 .card-text-heading {
-  font-size: 125%;
-  font-weight: bold;
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
   display: flex;
   justify-content: space-between;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
 .card-text-heading .actions {
+  font-size: 1rem;
   font-weight: normal;
-  font-size: 75%;
 }
 
 .heading-text {

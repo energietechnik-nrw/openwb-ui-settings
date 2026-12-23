@@ -127,15 +127,17 @@ export default {
 
 <style scoped>
 .page-help-text {
-  border-bottom: 1px solid rgb(0, 0, 0);
-  background-color: var(--light);
+  border-bottom: 1px solid var(--line);
+}
+
+:root[data-theme="dark"] .page-help-text img {
+  filter: invert(1);
 }
 
 @media screen and (min-width: 768px) {
   .page-help-text {
-    border-right: 1px solid rgba(0, 0, 0, 0.125);
+    border-right: 1px solid var(--line);
     border-bottom: none;
-    background-color: var(--light);
   }
 }
 </style>
