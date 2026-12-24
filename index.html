@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openWB Einstellungen: zwei Vorschläge zum Ausprobieren</title>
+<style>
+:root{--page:#eceef3;--surface:#fff;--ink:#1f2733;--muted:#566172;--accent:#00336e;--on:#fff;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--page:#242526;--surface:#313235;--ink:#e8eaee;--muted:#b6bcc6;--accent:#2aa8ff;--on:#0b1a26}}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 16px;background:var(--page);color:var(--ink);font:17px/1.5 Avenir,Helvetica,Arial,sans-serif}
+main{max-width:860px;margin:auto}
+h1{margin:0 0 8px;font-size:1.8rem;line-height:1.25}
+h2{margin:0 0 4px;font-size:1.25rem}
+p{margin:0 0 16px}
+.v{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:24px 0}
+article{display:flex;flex-direction:column;padding:20px;border-radius:12px;background:var(--surface)}
+article p{flex:1}
+a{color:var(--accent)}
+.b{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;background:var(--accent);color:var(--on);font-weight:600;text-decoration:none}
+.b:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+small{color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>openWB Einstellungen: zwei Vorschläge zum Ausprobieren</h1>
+<p>Beide Demonstratoren laufen mit Beispieldaten und ohne Verbindung zu einer openWB. Du kannst nichts verstellen. Trage bitte keine echten Zugangsdaten ein.</p>
+<div class="v">
+<article><h2>Variante 1</h2><p>Gleicher Aufbau wie heute, ruhigere und modernere Optik.</p><a class="b" href="variante-1/">Variante 1 öffnen</a></article>
+<article><h2>Variante 2</h2><p>Startet mit der eigenen Anlage. Mit einem Tipp geht es direkt zu den Einstellungen eines Geräts. Oben wechselst du zwischen Originaltexten und optimierten Texten.</p><a class="b" href="variante-2/">Variante 2 öffnen</a></article>
+</div>
+<small>Vorschlag aus der Community, keine offizielle Seite der openWB GmbH &amp; Co. KG. Grundlage ist <a href="https://github.com/openWB/openwb-ui-settings">openwb-ui-settings</a> (GPLv3). Quelltext: <a href="https://github.com/energietechnik-nrw/openwb-ui-settings/tree/redesign-variante-1">Variante 1</a>, <a href="https://github.com/energietechnik-nrw/openwb-ui-settings/tree/redesign-variante-2">Variante 2</a>.</small>
+</main>
+</body>
+</html>
