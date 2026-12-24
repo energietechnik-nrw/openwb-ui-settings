@@ -1,0 +1,31 @@
+.text-switch {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 44px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.text-switch small {
+  font-size: 0.75rem;
+}
+
+.text-switch.optimized {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (max-width: 575.98px) {
+  .page-search .search {
+    padding: 0 8px;
+  }
+}

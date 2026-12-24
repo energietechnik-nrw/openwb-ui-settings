@@ -533,6 +533,7 @@ export default {
 }
 
 .page-main {
+  overflow-x: clip;
   padding: 96px 32px 0;
 }
 

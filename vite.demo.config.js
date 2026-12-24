@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import Vue from "@vitejs/plugin-vue";
+import textSuggestions from "./demo/texts.plugin.js";
 
 const usageTerms = readFileSync(new URL("./public/dataProtection-usageTerms.html", import.meta.url), "base64");
 
@@ -32,7 +33,7 @@ const singleFile = {
 };
 
 export default defineConfig({
-  plugins: [Vue(), singleFile],
+  plugins: [textSuggestions(), Vue(), singleFile],
   base: "./",
   publicDir: false,
   resolve: {
