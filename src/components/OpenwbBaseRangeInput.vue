@@ -25,6 +25,7 @@
             :id="`${uid}-button`"
             class="btn btn-secondary"
             type="button"
+            aria-label="Verringern"
             @click="decrement"
           >
             <font-awesome-icon :icon="['fas', 'step-backward']" />
@@ -43,6 +44,7 @@
           <button
             class="btn btn-secondary"
             type="button"
+            aria-label="Erhöhen"
             @click="increment"
           >
             <font-awesome-icon :icon="['fas', 'step-forward']" />

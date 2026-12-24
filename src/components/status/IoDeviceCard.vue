@@ -4,6 +4,7 @@
     :state="$store.state.mqtt[`${baseTopic}/get/fault_state`]"
     :state-message="$store.state.mqtt[`${baseTopic}/get/fault_str`]"
     :component-id="ioDevice.id"
+    :settings="{ name: 'IoConfiguration', params: { section: 'io_device', section_index: ioDevice.id } }"
   >
     <template #header-left>
       <font-awesome-icon :icon="['fas', 'tower-broadcast']" />

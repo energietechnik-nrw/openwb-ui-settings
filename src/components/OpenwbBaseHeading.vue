@@ -5,13 +5,20 @@
   >
     <div class="heading-text">
       <slot />
-      <font-awesome-icon
+      <button
         v-if="$slots.help"
-        :icon="showHelp ? ['fas', 'question-circle'] : ['far', 'question-circle']"
-        class="clickable"
+        type="button"
+        class="help-icon"
         :class="showHelp ? 'text-info' : ''"
+        :aria-label="`Hilfe ${showHelp ? 'verbergen' : 'anzeigen'}`"
+        :aria-expanded="showHelp"
         @click.stop="toggleHelp"
-      />
+      >
+        <font-awesome-icon
+          :icon="showHelp ? ['fas', 'question-circle'] : ['far', 'question-circle']"
+          class="clickable"
+        />
+      </button>
     </div>
     <span
       v-if="$slots.actions"

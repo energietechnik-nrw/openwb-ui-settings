@@ -138,6 +138,7 @@
                   :style="{
                     width: data.value.data_power_source.grid + '%',
                   }"
+                  aria-label="Anteil Netz"
                   :aria-valuenow="data.value.data_power_source.grid"
                   aria-valuemin="0"
                   aria-valuemax="100"
@@ -148,6 +149,7 @@
                   :style="{
                     width: data.value.data_power_source.cp + '%',
                   }"
+                  aria-label="Anteil Ladepunkte"
                   :aria-valuenow="data.value.data_power_source.cp"
                   aria-valuemin="0"
                   aria-valuemax="100"
@@ -158,6 +160,7 @@
                   :style="{
                     width: data.value.data_power_source.bat + '%',
                   }"
+                  aria-label="Anteil Speicher"
                   :aria-valuenow="data.value.data_power_source.bat"
                   aria-valuemin="0"
                   aria-valuemax="100"
@@ -168,6 +171,7 @@
                   :style="{
                     width: data.value.data_power_source.pv + '%',
                   }"
+                  aria-label="Anteil PV"
                   :aria-valuenow="data.value.data_power_source.pv"
                   aria-valuemin="0"
                   aria-valuemax="100"

@@ -533,8 +533,7 @@ export default {
 }
 
 .page-main {
-  margin-left: 280px;
-  padding: 36px 32px 0;
+  padding: 96px 32px 0;
 }
 
 #content {
@@ -596,7 +595,6 @@ export default {
 
 @media (max-width: 991.98px) {
   .page-main {
-    margin-left: 0;
     padding: 72px 12px 69px;
   }
 

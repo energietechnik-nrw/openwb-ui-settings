@@ -27,8 +27,6 @@
       <openwb-base-card
         title="Ladepunkte"
         subtype="primary"
-        :collapsible="true"
-        :collapsed="!installAssistantActive"
       >
         <template #header>
           <font-awesome-icon :icon="['fas', 'charging-station']" />
@@ -49,6 +47,7 @@
           :key="installedChargePointKey"
           :collapsible="true"
           :collapsed="true"
+          :linked="isLinked('charge_point', installedChargePoint?.id)"
           subtype="primary"
         >
           <template #header>
@@ -253,8 +252,6 @@
       <openwb-base-card
         v-if="$store.state.mqtt['openWB/general/extern'] === false || !installAssistantActive"
         title="Ladepunkt-Profile"
-        :collapsible="true"
-        :collapsed="true"
       >
         <template #header>
           <font-awesome-layers class="fa-lg">
@@ -288,6 +285,7 @@
             :title="`${chargePointTemplate.name} (ID: ${getChargePointTemplateIndex(chargePointTemplateKey)})`"
             :collapsible="true"
             :collapsed="true"
+            :linked="isLinked('charge_point_template', parseInt(getChargePointTemplateIndex(chargePointTemplateKey)))"
           >
             <template #actions="slotProps">
               <openwb-base-avatar

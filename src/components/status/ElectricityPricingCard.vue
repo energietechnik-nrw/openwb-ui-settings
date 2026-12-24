@@ -2,6 +2,7 @@
   <status-card
     v-if="electricityPricingConfigured"
     subtype="secondary"
+    :settings="{ name: 'ElectricityPricesConfiguration' }"
     :state="combinedState"
     :state-message="combinedStateMessage"
   >

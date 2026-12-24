@@ -1,5 +1,5 @@
 <template>
-  <div class="status">
+  <section class="tiles status">
     <!-- all charge points -->
     <charge-point-sum-card v-if="showChargePointSumCard" />
     <!-- individual charge points -->
@@ -54,7 +54,8 @@
     <electricity-pricing-card v-if="showElectricityPricingCard" />
     <!-- pv forecast -->
     <forecast-card v-if="showForecastCard" />
-  </div>
+  </section>
+  <page-links />
 </template>
 
 <script>
@@ -71,6 +72,7 @@ import ConsumerSumCard from "../components/status/ConsumerSumCard.vue";
 import ConsumerCard from "../components/status/ConsumerCard.vue";
 import ElectricityPricingCard from "../components/status/ElectricityPricingCard.vue";
 import ForecastCard from "../components/status/ForecastCard.vue";
+import PageLinks from "../components/OpenwbPageLinks.vue";
 import ComponentState from "../components/mixins/ComponentState.vue";
 
 export default {
@@ -89,6 +91,7 @@ export default {
     ConsumerCard,
     ElectricityPricingCard,
     ForecastCard,
+    PageLinks,
   },
   mixins: [ComponentState],
   data() {
@@ -247,19 +250,9 @@ export default {
 </script>
 
 <style scoped>
-.status {
+.tiles {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 1em;
-}
-
-@media (max-width: 991px) {
-  .status {
-    grid-template-columns: repeat(1, 1fr);
-  }
-}
-
-.status .card {
-  align-self: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 8px 12px;
 }
 </style>

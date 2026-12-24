@@ -3,6 +3,7 @@
     v-if="chargePointConfig"
     subtype="primary"
     :component-id="chargePointId"
+    :settings="{ name: 'ChargePointInstallation', params: { section: 'charge_point', section_index: chargePointId } }"
     :state="$store.state.mqtt[baseTopic + '/get/fault_state']"
     :state-message="$store.state.mqtt[baseTopic + '/get/fault_str']"
   >

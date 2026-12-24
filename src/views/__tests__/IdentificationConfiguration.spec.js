@@ -144,7 +144,7 @@ describe("Identification configuration - ID tags", () => {
 
   it("shows the matching icons in the card headers", () => {
     mountView();
-    const header = (title) => wrapper.findAll("[collapsed='true']").find((card) => card.text().startsWith(title));
+    const header = (title) => wrapper.find(`[title='${title}']`);
     expect(header("ID-Tags").find("svg[data-icon='tags']").exists()).toBe(true);
     expect(header("Ladepunkt-Profile").find("svg[data-icon='charging-station']").exists()).toBe(true);
     expect(header("Ladepunkt-Profile").find("svg[data-icon='file']").exists()).toBe(true);

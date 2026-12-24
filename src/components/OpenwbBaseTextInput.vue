@@ -168,29 +168,48 @@
             class="input-group-append clickable"
             @click="togglePassword"
           >
-            <div class="input-group-text">
+            <button
+              type="button"
+              class="input-group-text"
+              aria-label="Kennwort anzeigen"
+              :aria-pressed="showPassword"
+            >
               <font-awesome-icon :icon="showPassword ? ['far', 'eye'] : ['far', 'eye-slash']" />
-            </div>
+            </button>
           </div>
           <div
             v-if="showQuickButtons && (subtype == 'date' || subtype == 'month' || subtype == 'year')"
             class="input-group-append clickable"
             @click="modify(-1)"
           >
-            <div class="input-group-text">-</div>
+            <button
+              type="button"
+              class="input-group-text"
+              aria-label="Zurück"
+            >
+              -
+            </button>
           </div>
           <div
             v-if="showQuickButtons && (subtype == 'date' || subtype == 'month' || subtype == 'year')"
             class="input-group-append clickable"
             @click="modify(1)"
           >
-            <div class="input-group-text">+</div>
+            <button
+              type="button"
+              class="input-group-text"
+              aria-label="Weiter"
+            >
+              +
+            </button>
           </div>
           <div
             v-if="addButton"
             class="input-group-append"
           >
-            <div
+            <button
+              type="button"
+              aria-label="Hinzufügen"
               class="input-group-text"
               :class="addDisabled ? 'not-clickable' : 'bg-success clickable'"
               @click="addClicked()"
@@ -198,7 +217,7 @@
               <slot name="inputAdd">
                 <font-awesome-icon :icon="['fas', 'plus']" />
               </slot>
-            </div>
+            </button>
           </div>
           <div
             v-if="$slots.append"

@@ -1,7 +1,7 @@
 <template>
   <div
     class="card"
-    :class="'border-' + subtype"
+    :class="['border-' + subtype, { linked }]"
   >
     <div
       v-if="title !== undefined || $slots.header"
@@ -12,7 +12,10 @@
       <div class="form-group mb-0">
         <div class="form-row vaRow mb-0">
           <div class="col">
-            <div class="header-left-wrapper">
+            <div
+              :id="`${uid}-title`"
+              class="header-left-wrapper"
+            >
               <slot
                 name="header"
                 :collapsed="isCollapsed"
@@ -33,10 +36,15 @@
             :collapsed="isCollapsed"
           />
         </div>
-        <font-awesome-icon
+        <button
           v-if="collapsible"
-          :icon="isCollapsed ? ['fas', 'chevron-right'] : ['fas', 'chevron-down']"
-        />
+          type="button"
+          class="toggle"
+          :aria-labelledby="`${uid}-title`"
+          :aria-expanded="!isCollapsed"
+        >
+          <font-awesome-icon :icon="isCollapsed ? ['fas', 'chevron-right'] : ['fas', 'chevron-down']" />
+        </button>
       </div>
     </div>
     <div
@@ -61,6 +69,7 @@
 </template>
 
 <script>
+import { useId } from "vue";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { faChevronRight as fasChevronRight, faChevronDown as fasChevronDown } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
@@ -117,15 +126,34 @@ export default {
     },
     collapsible: { type: Boolean, default: false },
     collapsed: { type: Boolean, default: false },
+    // target of a direct link: opened and scrolled into view
+    linked: { type: Boolean, default: false },
   },
   emits: ["collapsed", "expanded"],
   data() {
     return {
-      isCollapsed: this.collapsible && this.collapsed,
+      uid: useId(),
+      isCollapsed: this.collapsible && this.collapsed && !this.linked,
     };
   },
-
+  watch: {
+    linked: "showLinked",
+  },
+  mounted() {
+    this.showLinked();
+  },
   methods: {
+    showLinked() {
+      if (this.linked) {
+        this.isCollapsed = false;
+        this.$nextTick(() => {
+          // the innermost linked card is the target
+          if (!this.$el.querySelector(".linked")) {
+            this.$el.scrollIntoView?.();
+          }
+        });
+      }
+    },
     toggleBody() {
       if (this.collapsible === true) {
         this.isCollapsed = !this.isCollapsed;
@@ -138,6 +166,7 @@ export default {
 
 <style scoped>
 .card {
+  scroll-margin-top: 84px;
   margin-bottom: 1.5rem;
 }
 
@@ -173,6 +202,15 @@ export default {
 .card-header.clickable:hover {
   background-color: var(--hover) !important;
   border-radius: inherit;
+}
+
+.toggle {
+  width: 44px;
+  height: 44px;
+  margin-right: -12px;
+  border: 0;
+  background: none;
+  color: inherit;
 }
 
 .card-actions {

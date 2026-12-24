@@ -31,6 +31,7 @@
           :title="installedIoDevice?.name + ' (ID: ' + installedIoDevice?.id + ')'"
           :collapsible="true"
           :collapsed="true"
+          :linked="isLinked('io_device', installedIoDevice?.id)"
           subtype="primary"
         >
           <template #actions="slotProps">

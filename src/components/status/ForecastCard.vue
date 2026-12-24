@@ -2,6 +2,7 @@
   <status-card
     v-if="forecastConfigured"
     subtype="secondary"
+    :settings="{ name: 'ForecastConfiguration' }"
     :state="faultState"
     :state-message="faultStateMessage"
   >

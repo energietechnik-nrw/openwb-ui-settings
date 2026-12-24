@@ -67,8 +67,6 @@
       <openwb-base-card
         title="System Information"
         subtype="info"
-        :collapsible="true"
-        :collapsed="true && !installAssistantActive"
       >
         <form name="systemInfoForm">
           <openwb-base-text-input
@@ -110,8 +108,6 @@
       <openwb-base-card
         title="Versions-Informationen / Aktualisierung"
         subtype="success"
-        :collapsible="true"
-        :collapsed="!installAssistantActive"
       >
         <form name="versionInfoForm">
           <openwb-base-text-input

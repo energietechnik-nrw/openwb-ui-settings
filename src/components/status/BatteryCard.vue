@@ -2,6 +2,7 @@
   <status-card
     subtype="warning"
     :component-id="battery.id"
+    :settings="{ name: 'HardwareInstallation', params: { section: 'component', section_index: battery.id } }"
     :state="$store.state.mqtt[baseTopic + '/get/fault_state']"
     :state-message="$store.state.mqtt[baseTopic + '/get/fault_str']"
   >

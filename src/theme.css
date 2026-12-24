@@ -346,3 +346,12 @@ h2 {
   border: 0;
   border-radius: 6px;
 }
+
+.help-icon {
+  width: 44px;
+  height: 44px;
+  margin: -10px -10px -10px -6px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}

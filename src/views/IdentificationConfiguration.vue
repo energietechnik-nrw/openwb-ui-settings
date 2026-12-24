@@ -115,11 +115,7 @@
         />
       </openwb-base-card>
       <openwb-base-heading> ID-Tags verwalten </openwb-base-heading>
-      <openwb-base-card
-        title="ID-Tags"
-        :collapsible="true"
-        :collapsed="true"
-      >
+      <openwb-base-card title="ID-Tags">
         <template #header>
           <font-awesome-icon :icon="['fas', 'tags']" />
           ID-Tags
@@ -131,6 +127,7 @@
               $store.state.mqtt['openWB/optional/rfid/active'] === true
             "
             class="bg-success clickable"
+            title="ID-Tag hinzufügen"
             @click="openAddIdTagModal"
           >
             <font-awesome-icon :icon="['fas', 'plus']" />
@@ -176,12 +173,14 @@
               <template v-if="!slotProps.collapsed">
                 <openwb-base-avatar
                   class="bg-warning clickable"
+                  title="ID-Tag bearbeiten"
                   @click="openEditIdTagModal(tag, $event)"
                 >
                   <font-awesome-icon :icon="['fas', 'pen']" />
                 </openwb-base-avatar>
                 <openwb-base-avatar
                   class="bg-danger clickable ml-2"
+                  title="ID-Tag löschen"
                   @click="removeIdTag(tag.key, $event)"
                 >
                   <font-awesome-icon :icon="['fas', 'trash']" />
@@ -205,11 +204,7 @@
         </div>
       </openwb-base-card>
       <openwb-base-heading> Entsperren von Ladepunkten (gekoppelt an Ladepunkt-Profil) </openwb-base-heading>
-      <openwb-base-card
-        title="Ladepunkt-Profile"
-        :collapsible="true"
-        :collapsed="true"
-      >
+      <openwb-base-card title="Ladepunkt-Profile">
         <template #header>
           <font-awesome-layers class="fa-lg">
             <font-awesome-icon :icon="['far', 'file']" />
@@ -305,8 +300,6 @@
       <openwb-base-card
         title="Fahrzeuge"
         subtype="info"
-        :collapsible="true"
-        :collapsed="true"
       >
         <template #header>
           <font-awesome-icon :icon="['fas', 'car']" />

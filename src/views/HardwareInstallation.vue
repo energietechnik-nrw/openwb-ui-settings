@@ -58,6 +58,11 @@
             :key="installedDeviceKey"
             :collapsible="true"
             :collapsed="true"
+            :linked="
+              Object.values(getMyInstalledComponents(installedDevice?.id)).some((component) =>
+                isLinked('component', component.id),
+              )
+            "
             subtype="dark"
           >
             <template #header>
@@ -122,6 +127,7 @@
               :key="installedComponent?.id"
               :collapsible="true"
               :collapsed="true"
+              :linked="isLinked('component', installedComponent?.id)"
               :subtype="getComponentTypeClass(installedComponent?.type)"
             >
               <template #header>
@@ -620,7 +626,7 @@ export default {
         return [];
       }
       let deviceComponents = [];
-      Object.values(this.$store.state.mqtt["openWB/system/configurable/devices_components"]).every((group) => {
+      Object.values(this.$store.state.mqtt["openWB/system/configurable/devices_components"] ?? {}).every((group) => {
         if (group.vendors[vendorKey] !== undefined) {
           if (group.vendors[vendorKey].devices[deviceKey] !== undefined) {
             let components = Object.entries(group.vendors[vendorKey].devices[deviceKey].components).map(

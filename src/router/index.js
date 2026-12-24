@@ -4,13 +4,13 @@ import store from "../store";
 const routes = [
   {
     path: "/",
-    redirect: "/GeneralConfiguration",
+    redirect: "/Status",
   },
   {
     path: "/Status",
     name: "Status",
     meta: {
-      heading: "Status",
+      heading: "Übersicht",
       checkPermissions: true,
     },
     component: () => import("../views/Status.vue"),
@@ -88,7 +88,7 @@ const routes = [
     component: () => import("../views/ActiveBatControlConfiguration.vue"),
   },
   {
-    path: "/HardwareInstallation",
+    path: "/HardwareInstallation/:section?/:section_index?",
     name: "HardwareInstallation",
     meta: {
       heading: "Konfiguration - Geräte und Komponenten",
@@ -124,7 +124,7 @@ const routes = [
     component: () => import("../views/ElectricityPricesConfiguration.vue"),
   },
   {
-    path: "/ChargePointInstallation",
+    path: "/ChargePointInstallation/:section?/:section_index?",
     name: "ChargePointInstallation",
     meta: {
       heading: "Konfiguration - Ladepunkte",
@@ -142,7 +142,7 @@ const routes = [
     component: () => import("../views/VehicleConfiguration.vue"),
   },
   {
-    path: "/ConsumerConfiguration",
+    path: "/ConsumerConfiguration/:section?/:section_index?",
     name: "ConsumerConfiguration",
     meta: {
       heading: "Konfiguration - Verbraucher",
@@ -151,7 +151,7 @@ const routes = [
     component: () => import("../views/ConsumerConfiguration.vue"),
   },
   {
-    path: "/IoConfiguration",
+    path: "/IoConfiguration/:section?/:section_index?",
     name: "IoConfiguration",
     meta: {
       heading: "Konfiguration - Ein- und Ausgänge",
@@ -284,6 +284,8 @@ if (import.meta.env.MODE !== "production") {
 const router = createRouter({
   history: createWebHashHistory(),
   routes,
+  // direct links scroll to their card
+  scrollBehavior: (to, from, savedPosition) => savedPosition ?? (to.params.section ? false : { top: 0 }),
 });
 
 let routeDone = false;

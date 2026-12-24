@@ -1,5 +1,8 @@
 <template>
-  <status-card subtype="purple">
+  <status-card
+    subtype="purple"
+    :settings="{ name: 'ConsumerConfiguration' }"
+  >
     <template #header-left>
       <font-awesome-icon :icon="['fas', 'plug']" />
       Alle Verbraucher

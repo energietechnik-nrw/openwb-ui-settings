@@ -2,6 +2,7 @@
   <status-card
     subtype="purple"
     :component-id="consumerId"
+    :settings="{ name: 'ConsumerConfiguration', params: { section: 'consumer', section_index: consumerId } }"
     :state="$store.state.mqtt[baseTopic + '/get/fault_state']"
     :state-message="$store.state.mqtt[baseTopic + '/get/fault_str']"
   >

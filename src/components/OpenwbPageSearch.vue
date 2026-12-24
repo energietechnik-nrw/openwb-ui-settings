@@ -1,32 +1,34 @@
 <template>
-  <input
-    v-model.trim="query"
-    type="search"
-    class="form-control search"
-    placeholder="Einstellung suchen"
-    aria-label="Einstellung suchen"
-    @focus="loadTitles"
-  />
-  <div
-    v-if="query"
-    class="results"
-  >
-    <router-link
-      v-for="result in results"
-      :key="result.page + result.title"
-      :to="{ name: result.page }"
-      class="result"
-      @click="query = ''"
+  <div class="page-search">
+    <input
+      v-model.trim="query"
+      type="search"
+      class="form-control search"
+      placeholder="Suchen"
+      aria-label="Einstellung suchen"
+      @focus="loadTitles"
+    />
+    <div
+      v-if="query"
+      class="results"
     >
-      {{ result.title }}
-      <small>{{ result.pageTitle }}</small>
-    </router-link>
-    <span
-      v-if="results.length === 0"
-      class="result"
-    >
-      Keine Einträge gefunden.
-    </span>
+      <router-link
+        v-for="result in results"
+        :key="result.page + result.title"
+        :to="{ name: result.page }"
+        class="result"
+        @click="showResult(result)"
+      >
+        {{ result.title }}
+        <small>{{ result.pageTitle }}</small>
+      </router-link>
+      <span
+        v-if="results.length === 0"
+        class="result"
+      >
+        Keine Einträge gefunden.
+      </span>
+    </div>
   </div>
 </template>
 
@@ -60,6 +62,17 @@ export default {
     },
   },
   methods: {
+    // scroll to the setting as soon as the page is rendered
+    async showResult({ title, page }) {
+      this.query = "";
+      await this.$router.push({ name: page });
+      setTimeout(() => {
+        [...document.querySelectorAll("#content .setting > .col-form-label")]
+          .find((label) => label.textContent.trim() === title)
+          ?.closest(".setting")
+          .scrollIntoView({ block: "center" });
+      }, 300);
+    },
     async loadTitles() {
       if (Object.keys(this.titles).length > 0) {
         return;
@@ -77,21 +90,29 @@ export default {
 </script>
 
 <style scoped>
-.search {
-  flex: none;
-  margin-bottom: 8px;
-  background-color: var(--surface);
+.page-search {
+  position: relative;
+  flex: 0 1 280px;
+  min-width: 0;
+  margin-left: auto;
 }
 
 .results {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 8px;
-  border-radius: 8px;
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 160px);
+  padding: 6px;
+  border-radius: 12px;
   background-color: var(--surface);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+  overflow-y: auto;
 }
 
 .result {
+  display: block;
   padding: 8px 12px;
   border-radius: 8px;
   color: var(--ink);

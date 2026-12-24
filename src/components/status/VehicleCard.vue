@@ -2,6 +2,7 @@
   <status-card
     subtype="info"
     :component-id="vehicleId"
+    :settings="{ name: 'VehicleConfiguration', params: { section: 'vehicle', section_index: vehicleId } }"
     :state="$store.state.mqtt[baseTopic + '/get/fault_state']"
     :state-message="$store.state.mqtt[baseTopic + '/get/fault_str']"
   >

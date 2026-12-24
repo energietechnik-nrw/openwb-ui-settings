@@ -18,6 +18,7 @@
       <input
         :id="`${uid}-color-input`"
         type="button"
+        aria-label="Farbe wählen"
         class="custom-color-picker"
         :class="{ disabled: disabled }"
         :disabled="disabled"

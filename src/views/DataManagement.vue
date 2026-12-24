@@ -30,8 +30,6 @@
       <openwb-base-card
         title="Sicherung / Wiederherstellung"
         subtype="success"
-        :collapsible="true"
-        :collapsed="!installAssistantActive"
       >
         <form name="backupPasswordForm">
           <openwb-base-heading>Allgemein</openwb-base-heading>

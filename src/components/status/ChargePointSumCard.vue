@@ -1,5 +1,8 @@
 <template>
-  <status-card subtype="primary">
+  <status-card
+    subtype="primary"
+    :settings="{ name: 'ChargePointInstallation' }"
+  >
     <template #header-left>
       <font-awesome-icon :icon="['fas', 'charging-station']" />
       Alle Ladepunkte

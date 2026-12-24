@@ -60,7 +60,9 @@
             </option>
           </select>
           <div class="input-group-append">
-            <div
+            <button
+              type="button"
+              aria-label="Hinzufügen"
               class="input-group-text"
               :class="newTagValid ? 'bg-success clickable' : 'not-clickable'"
               @click="addTag"
@@ -68,7 +70,7 @@
               <slot name="input-add">
                 <font-awesome-icon :icon="['fas', 'plus']" />
               </slot>
-            </div>
+            </button>
           </div>
         </div>
       </div>
@@ -245,7 +247,7 @@ input:invalid {
 }
 
 .noTag {
-  color: var(--gray);
+  color: var(--ink);
   font-style: italic;
 }
 

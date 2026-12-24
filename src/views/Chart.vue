@@ -62,6 +62,7 @@
             <div class="openwb-chart">
               <chartjs-line
                 ref="myChart"
+                aria-label="Zeitlicher Verlauf"
                 :data="chartData"
                 :options="chartOptions"
                 :plugins="chartInstancePlugins"

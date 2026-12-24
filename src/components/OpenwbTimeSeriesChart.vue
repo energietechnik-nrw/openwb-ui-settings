@@ -2,6 +2,7 @@
   <div class="openwb-time-series-chart">
     <chartjs-line
       v-if="chartDataRead"
+      aria-label="Zeitlicher Verlauf"
       :data="chartDataObject"
       :options="dynamicChartOptions"
     />

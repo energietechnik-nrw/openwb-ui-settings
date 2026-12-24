@@ -1,6 +1,7 @@
 <template>
   <status-card
     subtype="success"
+    :settings="{ name: 'HardwareInstallation' }"
     :state="$store.state.mqtt[baseTopic + '/get/fault_state']"
     :state-message="$store.state.mqtt[baseTopic + '/get/fault_str']"
   >

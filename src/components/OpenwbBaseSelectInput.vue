@@ -65,7 +65,9 @@
             v-if="addButton"
             class="input-group-append"
           >
-            <div
+            <button
+              type="button"
+              aria-label="Hinzufügen"
               class="input-group-text"
               :class="addDisabled ? 'not-clickable' : 'bg-success clickable'"
               @click="addClicked()"
@@ -73,7 +75,7 @@
               <slot name="inputAdd">
                 <font-awesome-icon :icon="['fas', 'plus']" />
               </slot>
-            </div>
+            </button>
           </div>
         </div>
       </div>

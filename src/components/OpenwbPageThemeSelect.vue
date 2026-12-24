@@ -16,6 +16,14 @@ import OpenwbBaseButtonRow from "./OpenwbBaseButtonRow.vue";
 
 const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
 
+// the selection is only rendered in the open menu, the theme is needed from the start
+function applyTheme() {
+  document.documentElement.dataset.theme = localStorage.getItem("theme") ?? (systemDark.matches ? "dark" : "light");
+}
+
+applyTheme();
+systemDark.addEventListener("change", applyTheme);
+
 export default {
   name: "OpenwbPageThemeSelect",
   components: { OpenwbBaseButtonRow },
@@ -32,19 +40,7 @@ export default {
       } else {
         localStorage.removeItem("theme");
       }
-      this.applyTheme();
-    },
-  },
-  created() {
-    this.applyTheme();
-    systemDark.addEventListener("change", this.applyTheme);
-  },
-  beforeUnmount() {
-    systemDark.removeEventListener("change", this.applyTheme);
-  },
-  methods: {
-    applyTheme() {
-      document.documentElement.dataset.theme = this.theme ?? (systemDark.matches ? "dark" : "light");
+      applyTheme();
     },
   },
 };

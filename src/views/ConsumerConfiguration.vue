@@ -68,6 +68,7 @@
             :key="installedConsumerKey"
             :collapsible="true"
             :collapsed="true"
+            :linked="isLinked('consumer', installedConsumer.id)"
             subtype="purple"
           >
             <template #header>

@@ -1,12 +1,22 @@
 <template>
-  <div class="avatar">
+  <component
+    :is="isButton ? 'button' : 'div'"
+    class="avatar"
+    :type="isButton ? 'button' : undefined"
+    :aria-label="isButton ? $attrs.title : undefined"
+  >
     <slot>?</slot>
-  </div>
+  </component>
 </template>
 
 <script>
 export default {
   name: "OpenwbAvatar",
+  computed: {
+    isButton() {
+      return this.$attrs.class?.includes("clickable") ?? false;
+    },
+  },
 };
 </script>
 
@@ -17,6 +27,7 @@ export default {
   align-items: center;
   width: 2.1em;
   height: 2.1em;
+  border: 0;
   border-radius: 50%;
 }
 
@@ -36,8 +47,8 @@ export default {
 }
 
 .avatar.clickable {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background-color: var(--field) !important;
 }
 </style>

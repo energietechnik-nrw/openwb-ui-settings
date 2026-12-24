@@ -34,11 +34,7 @@
   <div class="vehicleConfig">
     <form name="vehicleConfigForm">
       <!-- vehicle card -->
-      <openwb-base-card
-        subtype="info"
-        :collapsible="true"
-        :collapsed="$route.params.section != 'vehicle'"
-      >
+      <openwb-base-card subtype="info">
         <template #header>
           <font-awesome-icon :icon="['fas', 'car']" />
           Fahrzeuge
@@ -64,7 +60,8 @@
             :key="vehicleId"
             :title="getVehicleName(vehicleId)"
             :collapsible="true"
-            :collapsed="!($route.params.section == 'vehicle' && parseInt($route.params.section_index) == vehicleId)"
+            :collapsed="true"
+            :linked="isLinked('vehicle', vehicleId)"
             subtype="info"
           >
             <template #header>
@@ -305,7 +302,7 @@
                 required
                 :model-value="
                   $store.state.mqtt['openWB/vehicle/' + vehicleId + '/soc_module/general_config']
-                    .request_interval_not_charging / 60
+                    ?.request_interval_not_charging / 60
                 "
                 @update:model-value="
                   updateState(
@@ -335,7 +332,7 @@
                   },
                 ]"
                 :model-value="
-                  $store.state.mqtt['openWB/vehicle/' + vehicleId + '/soc_module/general_config'].request_only_plugged
+                  $store.state.mqtt['openWB/vehicle/' + vehicleId + '/soc_module/general_config']?.request_only_plugged
                 "
                 @update:model-value="
                   updateState(
@@ -364,10 +361,7 @@
       <hr class="border-secondary" />
       <openwb-base-heading>Profile</openwb-base-heading>
       <!-- vehicle template card -->
-      <openwb-base-card
-        :collapsible="true"
-        :collapsed="true"
-      >
+      <openwb-base-card>
         <template #header>
           <font-awesome-layers class="fa-lg">
             <font-awesome-icon :icon="['far', 'file']" />
@@ -400,6 +394,7 @@
             :title="template.name ? template.name : key"
             :collapsible="true"
             :collapsed="true"
+            :linked="isLinked('ev_template', template.id)"
           >
             <template
               v-if="$store.state.mqtt['openWB/general/extern'] === false"
@@ -718,10 +713,7 @@
         </div>
       </openwb-base-card>
       <!-- charge template card -->
-      <openwb-base-card
-        :collapsible="true"
-        :collapsed="$route.params.section != 'charge_template'"
-      >
+      <openwb-base-card>
         <template #header>
           <font-awesome-layers class="fa-lg">
             <font-awesome-icon :icon="['far', 'file']" />
@@ -753,9 +745,8 @@
             :key="templateKey"
             :title="template.name ? template.name : templateKey"
             :collapsible="true"
-            :collapsed="
-              !($route.params.section == 'charge_template' && parseInt($route.params.section_index) == template.id)
-            "
+            :collapsed="true"
+            :linked="isLinked('charge_template', template.id)"
           >
             <template #actions="slotProps">
               <openwb-base-avatar
@@ -864,7 +855,7 @@
             <openwb-base-card
               :ref="`card-${templateKey}-instant_charging`"
               :collapsible="true"
-              :collapsed="true"
+              :collapsed="template.chargemode.selected !== 'instant_charging'"
               subtype="secondary"
             >
               <template #header> Sofort </template>
@@ -957,7 +948,7 @@
             <openwb-base-card
               :ref="`card-${templateKey}-pv_charging`"
               :collapsible="true"
-              :collapsed="true"
+              :collapsed="template.chargemode.selected !== 'pv_charging'"
               subtype="secondary"
             >
               <template #header> PV </template>
@@ -1169,7 +1160,7 @@
             <openwb-base-card
               :ref="`card-${templateKey}-scheduled_charging`"
               :collapsible="true"
-              :collapsed="true"
+              :collapsed="template.chargemode.selected !== 'scheduled_charging'"
               subtype="secondary"
             >
               <template #header> Ziel </template>
@@ -1214,7 +1205,7 @@
             <openwb-base-card
               :ref="`card-${templateKey}-eco_charging`"
               :collapsible="true"
-              :collapsed="true"
+              :collapsed="template.chargemode.selected !== 'eco_charging'"
               subtype="secondary"
             >
               <template #header> Eco </template>

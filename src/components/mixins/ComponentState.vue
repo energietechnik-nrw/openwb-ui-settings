@@ -29,6 +29,9 @@ export default {
     }
   },
   methods: {
+    isLinked(section, id) {
+      return this.$route.params.section === section && parseInt(this.$route.params.section_index) === id;
+    },
     updateState(topic, value, objectPath = undefined) {
       console.debug("updateState:", topic, value, objectPath);
       this.$store.commit({

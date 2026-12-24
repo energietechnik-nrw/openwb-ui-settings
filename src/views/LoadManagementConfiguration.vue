@@ -1,11 +1,7 @@
 <template>
   <div class="loadManagementConfig">
     <form name="loadManagementConfigForm">
-      <openwb-base-card
-        title="Einstellungen"
-        :collapsible="true"
-        :collapsed="true"
-      >
+      <openwb-base-card title="Einstellungen">
         <div v-if="$store.state.mqtt['openWB/general/extern'] === true">
           <openwb-base-alert subtype="info">
             Diese Einstellungen sind nicht verfügbar, solange sich diese openWB im Steuerungsmodus "secondary" befindet.
@@ -257,11 +253,7 @@
           </openwb-base-card>
         </div>
       </openwb-base-card>
-      <openwb-base-card
-        title="Prioritäten"
-        :collapsible="true"
-        :collapsed="true"
-      >
+      <openwb-base-card title="Prioritäten">
         <div v-if="$store.state.mqtt['openWB/general/extern'] === true">
           <openwb-base-alert subtype="info">
             Diese Einstellungen sind nicht verfügbar, solange sich diese openWB im Steuerungsmodus "secondary" befindet.
@@ -303,11 +295,7 @@
           </openwb-base-text-input>
         </div>
       </openwb-base-card>
-      <openwb-base-card
-        title="Struktur"
-        :collapsible="true"
-        :collapsed="true"
-      >
+      <openwb-base-card title="Struktur">
         <div v-if="$store.state.mqtt['openWB/general/extern'] === true">
           <openwb-base-alert subtype="info">
             Diese Einstellungen sind nicht verfügbar, solange sich diese openWB im Steuerungsmodus "secondary" befindet.
