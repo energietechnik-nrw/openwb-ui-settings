@@ -1,4 +1,4 @@
-// Baut die Textvorschläge aus "texts.json" in den Demonstrator ein, ohne den Quelltext der Oberfläche zu ändern:
+// Baut die Textvorschläge aus "texts.json" in den Click-Dummy ein, ohne den Quelltext der Oberfläche zu ändern:
 // Jeder Text mit Vorschlag wird beim Bauen durch eine Auswahl "neu oder original" ersetzt.
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

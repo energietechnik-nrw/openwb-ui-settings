@@ -1,4 +1,4 @@
-// Umschalter "Originaltexte / optimierte Texte" für den Demonstrator
+// Umschalter "Originaltexte / optimierte Texte" für den Click-Dummy
 import { h, ref } from "vue";
 import "./texts.css";
 
