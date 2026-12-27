@@ -1,4 +1,4 @@
-// Ersatz für das Paket "mqtt" im Demonstrator: liefert Beispieldaten statt einer Broker-Verbindung.
+// Ersatz für das Paket "mqtt" im Click-Dummy: liefert Beispieldaten statt einer Broker-Verbindung.
 import data from "./data.json";
 
 const store = new Map(Object.entries(data));
@@ -191,7 +191,7 @@ class DemoClient {
       JSON.stringify({
         source: "command",
         type: "info",
-        message: "Demonstrator: Diese Aktion wird hier nicht ausgeführt.",
+        message: "Click-Dummy: Diese Aktion wird hier nicht ausgeführt.",
         timestamp: Math.floor(timestamp / 1000),
       }),
       {},

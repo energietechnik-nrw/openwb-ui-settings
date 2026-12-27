@@ -1,4 +1,4 @@
-// Demonstrator als eine einzelne HTML-Datei: npx vite build --config vite.demo.config.js
+// Click-Dummy als eine einzelne HTML-Datei: npx vite build --config vite.demo.config.js
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
@@ -9,9 +9,15 @@ const usageTerms = readFileSync(new URL("./public/dataProtection-usageTerms.html
 const singleFile = {
   name: "single-file",
   enforce: "post",
+  // vuedraggable searches the page for its own source code, which blocks Safari in a single large file
+  transform(code, id) {
+    if (id.includes("vuedraggable")) {
+      return code.replaceAll("scriptLocation === currentLocation", "false");
+    }
+  },
   generateBundle(options, bundle) {
     const html = Object.values(bundle).find((file) => file.fileName.endsWith(".html"));
-    html.source = html.source.replace("<title>openWB</title>", "<title>openWB Einstellungen – Demonstrator</title>");
+    html.source = html.source.replace("<title>openWB</title>", "<title>openWB Einstellungen – Click-Dummy</title>");
     for (const file of Object.values(bundle)) {
       if (file.fileName.endsWith(".css")) {
         html.source = html.source.replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${file.source}</style>`);
